@@ -174,7 +174,9 @@ function renderBrief(){
  const b=D.brief;
  if(!b){$('brief').innerHTML='<h2>En bref</h2><p class="mute">Pas de résumé dans ces données.</p>';return}
  let h='<h2>En bref</h2><p>'+(b.situation||[]).map(esc).join(' ')+'</p>';
- if(b.changes&&b.changes.length)h+=`<h2 style="margin-top:14px">Depuis ${esc(b.ref||'hier')}</h2><ul>`+b.changes.map(c=>`<li>${esc(c)}</li>`).join('')+'</ul>';
+ const MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+ const when=iso=>{if(!iso)return '';const t=new Date(iso);if(isNaN(t))return '';const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',weekday:'short',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit',hourCycle:'h23'}).formatToParts(t).map(x=>[x.type,x.value]));const wd={Sun:'dim.',Mon:'lun.',Tue:'mar.',Wed:'mer.',Thu:'jeu.',Fri:'ven.',Sat:'sam.'}[p.weekday];const m=+p.minute;return `Référence : prévision du ${wd} ${p.day} ${MO[+p.month-1]} à ${+p.hour} h${m?' '+p.minute:''}`};
+ [['changes2','ref2'],['changes','ref']].forEach(([k,r])=>{if(b[k]&&b[k].length){const w=when(b[r+'_at']);h+=`<h2 style="margin:14px 0 0">Depuis ${esc(b[r+'_titre']||b[r]||'hier')}</h2>`+(w?`<p class="mute" style="font-size:13px;margin:0 0 6px">${esc(w)}</p>`:'')+'<ul>'+b[k].map(c=>`<li>${esc(c)}</li>`).join('')+'</ul>'}});
  const o=D.observe_village;
  if(o&&o.snow_depth!=null)h+=`<p class="mute" style="margin-top:12px">Mesuré au village (station JMA, ${esc(o.time)}) : ${cm(o.snow_depth)} cm au sol, ${cm(o.snow_24h)} cm en 24 h${o.temp!=null?`, ${String(o.temp).replace('.',',')} °C`:''}.</p>`;
  if(D.avis_jma&&D.avis_jma.length)h+=`<p class="warm" style="margin-top:8px">Avis JMA : ${D.avis_jma.map(esc).join(', ')}</p>`;
@@ -201,6 +203,7 @@ function render(){
  $('headline').textContent=D.titre||'';
  renderTabs();renderFigs();renderGrid();renderBrief();renderDays();
  $('foot').innerHTML=`<p>${esc(D.methode||'')}. Sommet 1 650 m, mi-pente 1 108 m, village 576 m. Calcul : Raspberry Pi (nozawa-snow), à partir d'Open-Meteo (ECMWF, JMA, DWD ICON, NOAA GFS) et de la station JMA du village.</p>`+
+  (Object.keys(D.runs||{}).length?`<p>Versions des modèles : ${Object.entries(D.runs).filter(([n,r])=>r&&r.init).map(([n,r])=>{const i=new Date(r.init.replace('Z',':00Z'));const d=r.dispo?new Date(r.dispo.replace('Z',':00Z')):null;const f=(x,o)=>x.toLocaleString('fr-FR',{timeZone:o,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});return esc(n)+' : run '+esc(f(i,'UTC'))+' UTC'+(d?', disponible '+esc(f(d,'Asia/Tokyo'))+' (Japon)':'')}).join(' ; ')}.</p>`:'')+
   ((D.donnees_manquantes||[]).length?`<p>Données manquantes : ${D.donnees_manquantes.map(esc).join(' ; ')}</p>`:'')+
   `<p><a href="https://www.snow-forecast.com/resorts/Nozawa-Onsen/6day/top">Snow-forecast</a> · <a href="https://nozawaski.com/winter/course/">Station de ski</a></p>`;
 }
