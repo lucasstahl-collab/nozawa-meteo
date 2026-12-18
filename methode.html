@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthode · Neige à Nozawa Onsen</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#0d2740">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f9,#0b1622);--card:light-dark(#fff,#13212f);--ink:light-dark(#0c1b2a,#e8eef4);--mute:light-dark(#5a6b7b,#93a4b4);--line:light-dark(#dde5ec,#22334a);--snow:light-dark(#1565c0,#7cc4ff);--warm:light-dark(#c2410c,#fb923c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.top{background:linear-gradient(180deg,#0d2740 0%,#12395c 100%);color:#eaf4ff;padding:22px 0 20px}
+.top a{color:#a9c6e2;font-size:15px;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.top h1{font:700 32px/1.1 Barlow,sans-serif;margin:10px 0 6px}
+.top p{color:#c9dcee;margin:0;font-size:16px}
+main{padding:8px 0 48px}
+h2{font:600 23px/1.2 Barlow,sans-serif;margin:34px 0 8px}
+h3{font:600 18px/1.3 Barlow,sans-serif;margin:20px 0 4px}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:14px 0}
+.mute{color:var(--mute)}
+.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.num,td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto}
+code{font-size:14px;background:var(--line);padding:1px 5px;border-radius:5px}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+footer a,main a{color:var(--snow)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.langs{display:flex;gap:4px}
+.langs button{font:600 13px Barlow,sans-serif;border:1px solid #ffffff40;background:transparent;color:#eaf4ff;border-radius:8px;min-width:40px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed=true]{background:#eaf4ff;color:#0d2740;border-color:#eaf4ff}
+.langs button:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="lv" lang="fr">
+<header class="top">
+ <div class="wrap">
+  <div class="toprow"><a href="./">← Retour aux prévisions</a><div class="langs"></div></div>
+  <h1>Comment sont faites ces prévisions</h1>
+  <p>Un calcul maison, fait pour les saisonniers de Nozawa Onsen. Voici d'où viennent les chiffres, comment ils sont calculés et ce qu'ils valent.</p>
+ </div>
+</header>
+
+<main class="wrap">
+
+<div class="card">
+<h3 style="margin-top:4px">En bref</h3>
+<ul>
+ <li>Le chiffre de neige affiché est la <b>médiane de six prévisions</b> : cinq grands modèles météo et la valeur centrale d'un sixième, ECMWF, qui tourne 51 fois.</li>
+ <li>Il est converti en <b>centimètres de neige fraîche</b> pour trois altitudes, en tenant compte de la température et du fait qu'il tombe moins en bas.</li>
+ <li>La <b>fourchette</b> et les <b>pourcentages</b> viennent des 51 versions du modèle ECMWF.</li>
+ <li>Tout est recalculé <b>9 fois par jour</b>, juste après la sortie des nouvelles versions des modèles.</li>
+ <li>C'est un outil amateur : utile pour voir venir un épisode, pas une garantie. Pour la sécurité en montagne, seuls les avis officiels comptent.</li>
+</ul>
+</div>
+
+<h2>Les trois altitudes</h2>
+<div class="scroll"><table>
+<tr><th>Nom</th><th>Altitude</th><th>Ce que ça représente</th></tr>
+<tr><td>Sommet</td><td class="num">1 650 m</td><td>Haut du domaine</td></tr>
+<tr><td>Mi-pente</td><td class="num">1 108 m</td><td>Milieu du domaine</td></tr>
+<tr><td>Village</td><td class="num">576 m</td><td>Station météo officielle du village (JMA)</td></tr>
+</table></div>
+
+<h2>D'où viennent les données</h2>
+<p>Toutes les prévisions passent par <a href="https://open-meteo.com/">Open-Meteo</a>, un service gratuit qui redistribue les grands modèles météo publics.</p>
+<div class="scroll"><table>
+<tr><th>Modèle</th><th>Producteur</th><th>Maille</th><th>Portée</th></tr>
+<tr><td>ECMWF</td><td>Centre européen</td><td class="num">≈ 25 km</td><td>15 jours</td></tr>
+<tr><td>ECMWF ENS</td><td>Centre européen, 51 versions</td><td class="num">≈ 25 km</td><td>15 jours</td></tr>
+<tr><td>JMA GSM</td><td>Météo japonaise, modèle mondial</td><td class="num">≈ 55 km</td><td>11 jours</td></tr>
+<tr><td>JMA MSM</td><td>Météo japonaise, modèle régional</td><td class="num">≈ 5 km</td><td>3–4 jours</td></tr>
+<tr><td>ICON</td><td>Météo allemande (DWD)</td><td class="num">≈ 13 km</td><td>7,5 jours</td></tr>
+<tr><td>GFS</td><td>Météo américaine (NOAA)</td><td class="num">≈ 25 km</td><td>16 jours</td></tr>
+</table></div>
+<p>S'y ajoutent les <b>mesures de la station JMA du village</b> (hauteur de neige, température) et les <b>avis officiels JMA</b> pour Nozawa Onsen (fortes chutes de neige, avalanches).</p>
+<p class="mute">Mailles et portées telles que les diffuse Open-Meteo. À titre de comparaison, Snow-forecast utilise GFS, d'après sa propre FAQ.</p>
+
+<h2>De la pluie prévue aux centimètres de neige</h2>
+<p>Les modèles prévoient des <b>précipitations en millimètres d'eau</b>. Pour les transformer en neige à chaque altitude :</p>
+<ol style="padding-left:22px">
+ <li><b>Pluie ou neige ?</b> On regarde la température de l'air à l'altitude visée, heure par heure. On utilise les niveaux d'altitude du modèle plutôt que sa température « au sol », car son relief est trop lissé.</li>
+ <li><b>Combien de centimètres par millimètre ?</b> 1 cm par mm vers 0 °C. La neige froide est plus légère, donc on monte progressivement jusqu'à 1,35 cm par mm par grand froid. Ces valeurs sont tirées des épisodes mesurés au village.</li>
+ <li><b>Correction d'altitude.</b> Le village reçoit moins que ce qu'annonce la case du modèle : on garde 65 % des précipitations en bas (576 m), 100 % au sommet, et une transition régulière entre les deux. Ça fait environ 82 % à mi-pente.</li>
+</ol>
+<p>Le résultat est de la <b>neige fraîche avant tassement</b> : ce qui tombe, pas la hauteur au sol, qui se tasse.</p>
+<p class="mute">Le facteur du village (65 %) est mesuré sur deux hivers. Celui de la mi-pente est une <b>hypothèse provisoire</b>. Il sera réglé sur les relevés de neige publiés par la station de ski.</p>
+
+<h2>Le chiffre principal : la médiane des modèles</h2>
+<p>Pour chaque jour et chaque altitude, on calcule la neige prévue par six sources :</p>
+<ul>
+ <li>les cinq modèles ECMWF, JMA GSM, JMA MSM, ICON et GFS ;</li>
+ <li>la valeur centrale des 51 versions d'ECMWF ENS.</li>
+</ul>
+<p>Le chiffre affiché est la <b>médiane</b>, c'est-à-dire la valeur du milieu. Un modèle isolé qui s'emballe ne peut donc pas tirer le chiffre à lui seul. Chaque modèle ne compte que sur les jours qu'il couvre : on a six sources les trois premiers jours, puis moins au fil de l'échéance (trois au-delà de 11 jours).</p>
+<h3>Cumuls et créneaux</h3>
+<ul>
+ <li><b>Les cumuls s'additionnent.</b> Le cumul sur 72 h ou sur 7 jours est la somme des chiffres journaliers.</li>
+ <li><b>Les créneaux se partagent le chiffre du jour.</b> Le matin, l'après-midi et la nuit reçoivent chacun une part, selon le moment où les modèles placent la neige en moyenne. La nuit déborde sur le lendemain matin, d'où de petits écarts.</li>
+ <li><b>Les « 72 h » partent de l'heure du calcul</b>, pas de minuit.</li>
+</ul>
+<h3>Fourchette et probabilités</h3>
+<p>Elles viennent des 51 versions d'ECMWF ENS, lancées avec des conditions de départ légèrement différentes.</p>
+<ul>
+ <li>La <b>fourchette</b> va de la 10<sup>e</sup> à la 90<sup>e</sup> valeur sur 100 : il y a 1 chance sur 10 d'avoir moins, 1 sur 10 d'avoir plus.</li>
+ <li>Les <b>pourcentages</b> (« 80 % de chances de dépasser 20 cm ») sont la part des 51 versions qui dépassent ce seuil.</li>
+ <li>Si tous les autres modèles sont d'un côté d'ECMWF, la médiane peut sortir de la fourchette. C'est rare, et c'est une information en soi : ECMWF est seul de son avis.</li>
+</ul>
+<h3>Quand les modèles ne sont pas d'accord</h3>
+<p>Le résumé en tête de page le signale, pour les 5 prochains jours au sommet. Il faut un écart d'au moins 10 cm entre le modèle le plus bas et le plus haut, représentant aussi au moins la moitié de la médiane. Exemple : « Modèles partagés pour dim. 20 : de 5 cm (JMA MSM) à 21 cm (ECMWF) au sommet ».</p>
+
+<h2>Température et isotherme 0 °C</h2>
+<ul>
+ <li><b>Isotherme 0 °C</b> : l'altitude où l'air passe à 0 °C.
+  <ul>
+   <li>Sur la page, c'est le minimum et le maximum de la journée, d'après ECMWF ENS.</li>
+   <li>Dans le widget, c'est sa valeur <b>pendant les chutes</b>, d'après la médiane des modèles. C'est elle qui dit s'il pleut ou s'il neige ; tiret les jours secs.</li>
+   <li>La pluie est signalée quand l'isotherme dépasse l'altitude de plus de 250 m : la neige fond en tombant sur les derniers 250 m environ.</li>
+  </ul>
+ </li>
+ <li><b>T° max à mi-pente</b> : la température maximale de l'air à 1 108 m. Au-dessus de 0 °C, la neige devient lourde, puis croûte en regelant.</li>
+</ul>
+
+<h2>Niveaux de vigilance</h2>
+<div class="scroll"><table>
+<tr><th>Niveau</th><th>Quand</th></tr>
+<tr><td>⚪ Calme</td><td>Rien de notable à l'horizon.</td></tr>
+<tr><td>🟠 Veille</td><td>Au moins 30 % de chances d'avoir 20 cm au sommet sur 3 jours, dans 2 à 6 jours. Ou plus d'1 chance sur 2 de dépasser 20 cm sur 7 jours.</td></tr>
+<tr><td>🔴 Alerte neige</td><td>Au moins 50 % de chances d'avoir 20 cm au sommet dans les 72 h, ou un avis officiel JMA de fortes chutes de neige.</td></tr>
+<tr><td>❄️ Épisode en cours</td><td>Au moins 2 cm mesurés au village en 6 h.</td></tr>
+</table></div>
+<p>« Powder day » : au moins 15 cm mesurés au village en 24 h. Le haut en reçoit souvent 1,5 à 2 fois plus.</p>
+
+<h2>Mises à jour</h2>
+<p>Le calcul tourne 9 fois par jour (heure du Japon), calé sur la sortie des nouvelles versions des modèles :</p>
+<p class="num" style="font-size:19px">2 h 30 · 5 h 30 · 8 h 30 · 10 h 30 · 13 h · 15 h · 17 h 30 · 20 h 30 · 22 h 30</p>
+<p>La date et l'heure du dernier calcul sont en haut de la page. Les versions de chaque modèle utilisées sont en bas.</p>
+<p>Après 5–7 jours, les prévisions changent beaucoup d'un jour à l'autre. Les tendances des semaines 2 à 5 ne viennent que des ensembles (ECMWF, puis GFS) : elles indiquent une ambiance, pas des épisodes.</p>
+
+<h2>Ce que ça vaut</h2>
+<p>La seule vérification possible sur le passé se fait <b>au village</b>, où une station mesure la neige. Il n'existe aucune mesure en altitude sur les hivers précédents.</p>
+<p>Méthode : on reprend les prévisions faites la veille (médiane des modèles) et on les compare à la neige mesurée, sur deux hivers.</p>
+<div class="scroll"><table>
+<tr><th></th><th>2024/25</th><th>2025/26</th></tr>
+<tr><td>Cumul de la saison, prévu / mesuré</td><td class="num">625 / 598 cm</td><td class="num">435 / 435 cm</td></tr>
+<tr><td>Erreur moyenne sur une journée</td><td class="num">5,9 cm</td><td class="num">6,8 cm</td></tr>
+<tr><td>Erreur moyenne sur 72 h</td><td class="num">7,4 cm</td><td class="num">7,5 cm</td></tr>
+<tr><td>Épisodes de 10 cm ou plus manqués</td><td class="num">2</td><td class="num">1</td></tr>
+<tr><td>Fausses alertes</td><td class="num">11</td><td class="num">7</td></tr>
+</table></div>
+<p class="mute">À lire avec prudence. La correction d'altitude a été réglée sur ces deux mêmes hivers, ce qui flatte le résultat. Une vérification sur de nouvelles données est prévue en cours de saison. Les chiffres de la mi-pente et du sommet ne sont pas vérifiés.</p>
+
+<h2>Limites à connaître</h2>
+<ul>
+ <li><b>Les modèles voient mal le relief.</b> Avec des mailles de 5 à 55 km, ils lissent les montagnes et placent mal les bandes de neige venues de la mer du Japon. Une même prévision peut rater Nozawa de quelques kilomètres.</li>
+ <li><b>Au-delà de 3 jours, l'heure exacte des chutes est incertaine</b>, et les créneaux encore plus que les journées.</li>
+ <li><b>Le vent n'est pas pris en compte</b> : il déplace la neige et en charge certains versants.</li>
+ <li><b>Ce n'est pas un bulletin d'avalanche.</b> Pour la sécurité, suivez les avis JMA, les consignes des pistes et du ski patrol.</li>
+</ul>
+
+<footer>
+ Calcul personnel sur un Raspberry Pi, à partir des données publiques d'Open-Meteo (ECMWF, JMA, DWD, NOAA) et de la JMA. Aucune garantie.
+ <a href="./">Retour aux prévisions</a>.
+</footer>
+</main>
+</div>
+<div class="lv" lang="en" hidden>
+<header class="top">
+ <div class="wrap">
+  <div class="toprow"><a href="./">← Back to the forecast</a><div class="langs"></div></div>
+  <h1>How this forecast is made</h1>
+  <p>A home-made calculation for the seasonal workers of Nozawa Onsen. Here is where the numbers come from, how they are calculated and how reliable they are.</p>
+ </div>
+</header>
+
+<main class="wrap">
+
+<div class="card">
+<h3 style="margin-top:4px">In short</h3>
+<ul>
+ <li>The snow figure shown is the <b>median of six forecasts</b>: five major weather models, plus the central value of a sixth, ECMWF, which runs 51 times.</li>
+ <li>It is turned into <b>centimetres of fresh snow</b> for three altitudes, taking into account temperature and the fact that less falls lower down.</li>
+ <li>The <b>range</b> and the <b>percentages</b> come from the 51 runs of the ECMWF model.</li>
+ <li>Everything is recalculated <b>9 times a day</b>, right after new model versions come out.</li>
+ <li>This is an amateur tool: useful to see a snowfall coming, not a guarantee. For mountain safety, only official advisories count.</li>
+</ul>
+</div>
+
+<h2>The three altitudes</h2>
+<div class="scroll"><table>
+<tr><th>Name</th><th>Altitude</th><th>What it stands for</th></tr>
+<tr><td>Summit</td><td class="num">1,650 m</td><td>Top of the ski area</td></tr>
+<tr><td>Mid-mountain</td><td class="num">1,108 m</td><td>Middle of the ski area</td></tr>
+<tr><td>Village</td><td class="num">576 m</td><td>The village's official weather station (JMA)</td></tr>
+</table></div>
+
+<h2>Where the data comes from</h2>
+<p>All forecasts come through <a href="https://open-meteo.com/">Open-Meteo</a>, a free service that redistributes the major public weather models.</p>
+<div class="scroll"><table>
+<tr><th>Model</th><th>Producer</th><th>Grid</th><th>Range</th></tr>
+<tr><td>ECMWF</td><td>European Centre</td><td class="num">≈ 25 km</td><td>15 days</td></tr>
+<tr><td>ECMWF ENS</td><td>European Centre, 51 runs</td><td class="num">≈ 25 km</td><td>15 days</td></tr>
+<tr><td>JMA GSM</td><td>Japan Meteorological Agency, global model</td><td class="num">≈ 55 km</td><td>11 days</td></tr>
+<tr><td>JMA MSM</td><td>Japan Meteorological Agency, regional model</td><td class="num">≈ 5 km</td><td>3–4 days</td></tr>
+<tr><td>ICON</td><td>German weather service (DWD)</td><td class="num">≈ 13 km</td><td>7.5 days</td></tr>
+<tr><td>GFS</td><td>US weather service (NOAA)</td><td class="num">≈ 25 km</td><td>16 days</td></tr>
+</table></div>
+<p>On top of this come the <b>measurements from the JMA station in the village</b> (snow depth, temperature) and the <b>official JMA advisories</b> for Nozawa Onsen (heavy snow, avalanches).</p>
+<p class="mute">Grids and ranges as distributed by Open-Meteo. For comparison, Snow-forecast uses GFS, according to its own FAQ.</p>
+
+<h2>From forecast precipitation to centimetres of snow</h2>
+<p>The models forecast <b>precipitation in millimetres of water</b>. To turn it into snow at each altitude:</p>
+<ol style="padding-left:22px">
+ <li><b>Rain or snow?</b> We look at the air temperature at the target altitude, hour by hour. We use the model's altitude levels rather than its "ground" temperature, because its terrain is too smoothed.</li>
+ <li><b>How many centimetres per millimetre?</b> 1 cm per mm around 0 °C. Cold snow is lighter, so the ratio rises gradually to 1.35 cm per mm in very cold weather. These values are taken from snowfalls measured in the village.</li>
+ <li><b>Altitude correction.</b> The village gets less than the model's grid cell says: we keep 65% of the precipitation at the bottom (576 m), 100% at the summit, and a steady transition in between. That makes about 82% at mid-mountain.</li>
+</ol>
+<p>The result is <b>fresh snow before settling</b>: what falls, not the depth on the ground, which settles.</p>
+<p class="mute">The village factor (65%) is measured over two winters. The mid-mountain factor is a <b>provisional assumption</b>. It will be tuned on the snow reports published by the ski resort.</p>
+
+<h2>The main figure: the median of the models</h2>
+<p>For each day and each altitude, snow is calculated from six sources:</p>
+<ul>
+ <li>the five models ECMWF, JMA GSM, JMA MSM, ICON and GFS;</li>
+ <li>the central value of the 51 runs of ECMWF ENS.</li>
+</ul>
+<p>The figure shown is the <b>median</b>, the middle value. A single model running wild cannot pull the figure on its own. Each model only counts on the days it covers: six sources for the first three days, then fewer as the lead time grows (three beyond 11 days).</p>
+<h3>Totals and time slots</h3>
+<ul>
+ <li><b>Totals add up.</b> The 72 h or 7-day total is the sum of the daily figures.</li>
+ <li><b>Time slots share the day's figure.</b> Morning, afternoon and night each get a share, according to when the models place the snow on average. The night runs into the next morning, hence small differences.</li>
+ <li><b>"72 h" starts at the time of the run</b>, not at midnight.</li>
+</ul>
+<h3>Range and probabilities</h3>
+<p>They come from the 51 runs of ECMWF ENS, started from slightly different initial conditions.</p>
+<ul>
+ <li>The <b>range</b> goes from the 10th to the 90th value out of 100: a 1 in 10 chance of less, 1 in 10 of more.</li>
+ <li>The <b>percentages</b> ("80% chance of more than 20 cm") are the share of the 51 runs above that threshold.</li>
+ <li>If all the other models are on one side of ECMWF, the median can fall outside the range. It is rare, and it tells you something: ECMWF stands alone.</li>
+</ul>
+<h3>When the models disagree</h3>
+<p>The summary at the top of the page flags it, for the next 5 days at the summit. It takes a gap of at least 10 cm between the lowest and the highest model, which must also be at least half the median. Example: "Models disagree for Sun 20: 5 cm (JMA MSM) to 21 cm (ECMWF) at the summit".</p>
+
+<h2>Temperature and freezing level</h2>
+<ul>
+ <li><b>Freezing level</b>: the altitude where the air reaches 0 °C.
+  <ul>
+   <li>On the page, it is the day's minimum and maximum, according to ECMWF ENS.</li>
+   <li>In the widget, it is its value <b>while it is snowing or raining</b>, according to the median of the models. That is what tells rain from snow; a dash on dry days.</li>
+   <li>Rain is flagged when the freezing level is more than 250 m above the altitude: snow melts as it falls through the last 250 m or so.</li>
+  </ul>
+ </li>
+ <li><b>Max temperature mid-mountain</b>: the highest air temperature at 1,108 m. Above 0 °C, snow gets heavy, then crusts when it refreezes.</li>
+</ul>
+
+<h2>Alert levels</h2>
+<div class="scroll"><table>
+<tr><th>Level</th><th>When</th></tr>
+<tr><td>⚪ Calm</td><td>Nothing notable on the horizon.</td></tr>
+<tr><td>🟠 Watch</td><td>At least a 30% chance of 20 cm at the summit over 3 days, within 2 to 6 days. Or a better than even chance of more than 20 cm over 7 days.</td></tr>
+<tr><td>🔴 Snow alert</td><td>At least a 50% chance of 20 cm at the summit within 72 h, or an official JMA heavy snow advisory.</td></tr>
+<tr><td>❄️ Snowing now</td><td>At least 2 cm measured in the village in 6 h.</td></tr>
+</table></div>
+<p>"Powder day": at least 15 cm measured in the village in 24 h. The top often gets 1.5 to 2 times more.</p>
+
+<h2>Updates</h2>
+<p>The calculation runs 9 times a day (Japan time), timed to the release of new model versions:</p>
+<p class="num" style="font-size:19px">02:30 · 05:30 · 08:30 · 10:30 · 13:00 · 15:00 · 17:30 · 20:30 · 22:30</p>
+<p>The date and time of the last run are at the top of the page. The version of each model used is at the bottom.</p>
+<p>Beyond 5–7 days, forecasts change a lot from one day to the next. The trends for weeks 2 to 5 come only from the ensembles (ECMWF, then GFS): they give a general feel, not specific snowfalls.</p>
+
+<h2>How good is it</h2>
+<p>The only check possible on past data is <b>in the village</b>, where a station measures snow. There are no altitude measurements for past winters.</p>
+<p>Method: we take the forecasts made the day before (median of the models) and compare them with the snow measured, over two winters.</p>
+<div class="scroll"><table>
+<tr><th></th><th>2024/25</th><th>2025/26</th></tr>
+<tr><td>Season total, forecast / measured</td><td class="num">625 / 598 cm</td><td class="num">435 / 435 cm</td></tr>
+<tr><td>Average error over one day</td><td class="num">5.9 cm</td><td class="num">6.8 cm</td></tr>
+<tr><td>Average error over 72 h</td><td class="num">7.4 cm</td><td class="num">7.5 cm</td></tr>
+<tr><td>Snowfalls of 10 cm or more missed</td><td class="num">2</td><td class="num">1</td></tr>
+<tr><td>False alarms</td><td class="num">11</td><td class="num">7</td></tr>
+</table></div>
+<p class="mute">Read with care. The altitude correction was tuned on these same two winters, which flatters the result. A check on new data is planned during the season. The mid-mountain and summit figures are not verified.</p>
+
+<h2>Limits to keep in mind</h2>
+<ul>
+ <li><b>Models see terrain poorly.</b> With grids of 5 to 55 km, they smooth out the mountains and misplace the snow bands coming off the Sea of Japan. A forecast can miss Nozawa by a few kilometres.</li>
+ <li><b>Beyond 3 days, the exact timing of snowfall is uncertain</b>, and the time slots even more so than the days.</li>
+ <li><b>Wind is not taken into account</b>: it moves snow and loads some slopes.</li>
+ <li><b>This is not an avalanche bulletin.</b> For safety, follow JMA advisories, piste instructions and ski patrol.</li>
+</ul>
+
+<footer>
+ Personal calculation on a Raspberry Pi, from public data by Open-Meteo (ECMWF, JMA, DWD, NOAA) and JMA. No guarantee.
+ <a href="./">Back to the forecast</a>.
+</footer>
+</main>
+</div>
+<div class="lv" lang="es" hidden>
+<header class="top">
+ <div class="wrap">
+  <div class="toprow"><a href="./">← Volver a la previsión</a><div class="langs"></div></div>
+  <h1>Cómo se hace esta previsión</h1>
+  <p>Un cálculo casero, pensado para los temporeros de Nozawa Onsen. Aquí se explica de dónde salen las cifras, cómo se calculan y cuánto valen.</p>
+ </div>
+</header>
+
+<main class="wrap">
+
+<div class="card">
+<h3 style="margin-top:4px">En resumen</h3>
+<ul>
+ <li>La cifra de nieve que se muestra es la <b>mediana de seis previsiones</b>: cinco grandes modelos meteorológicos y el valor central de un sexto, ECMWF, que se calcula 51 veces.</li>
+ <li>Se convierte en <b>centímetros de nieve nueva</b> para tres altitudes, teniendo en cuenta la temperatura y que abajo cae menos.</li>
+ <li>El <b>rango</b> y los <b>porcentajes</b> salen de las 51 versiones del modelo ECMWF.</li>
+ <li>Todo se recalcula <b>9 veces al día</b>, justo después de que salgan las nuevas versiones de los modelos.</li>
+ <li>Es una herramienta amateur: útil para ver venir un episodio, no una garantía. Para la seguridad en montaña, solo cuentan los avisos oficiales.</li>
+</ul>
+</div>
+
+<h2>Las tres altitudes</h2>
+<div class="scroll"><table>
+<tr><th>Nombre</th><th>Altitud</th><th>Qué representa</th></tr>
+<tr><td>Cumbre</td><td class="num">1650 m</td><td>Parte alta de la estación</td></tr>
+<tr><td>Media montaña</td><td class="num">1108 m</td><td>Mitad de la estación</td></tr>
+<tr><td>Pueblo</td><td class="num">576 m</td><td>Estación meteorológica oficial del pueblo (JMA)</td></tr>
+</table></div>
+
+<h2>De dónde vienen los datos</h2>
+<p>Todas las previsiones pasan por <a href="https://open-meteo.com/">Open-Meteo</a>, un servicio gratuito que redistribuye los grandes modelos meteorológicos públicos.</p>
+<div class="scroll"><table>
+<tr><th>Modelo</th><th>Productor</th><th>Malla</th><th>Alcance</th></tr>
+<tr><td>ECMWF</td><td>Centro europeo</td><td class="num">≈ 25 km</td><td>15 días</td></tr>
+<tr><td>ECMWF ENS</td><td>Centro europeo, 51 versiones</td><td class="num">≈ 25 km</td><td>15 días</td></tr>
+<tr><td>JMA GSM</td><td>Agencia meteorológica japonesa, modelo global</td><td class="num">≈ 55 km</td><td>11 días</td></tr>
+<tr><td>JMA MSM</td><td>Agencia meteorológica japonesa, modelo regional</td><td class="num">≈ 5 km</td><td>3–4 días</td></tr>
+<tr><td>ICON</td><td>Servicio meteorológico alemán (DWD)</td><td class="num">≈ 13 km</td><td>7,5 días</td></tr>
+<tr><td>GFS</td><td>Servicio meteorológico de EE. UU. (NOAA)</td><td class="num">≈ 25 km</td><td>16 días</td></tr>
+</table></div>
+<p>Se añaden las <b>mediciones de la estación JMA del pueblo</b> (espesor de nieve, temperatura) y los <b>avisos oficiales de la JMA</b> para Nozawa Onsen (nevadas intensas, aludes).</p>
+<p class="mute">Mallas y alcances tal como los distribuye Open-Meteo. Como referencia, Snow-forecast usa GFS, según sus propias preguntas frecuentes.</p>
+
+<h2>De la precipitación prevista a los centímetros de nieve</h2>
+<p>Los modelos prevén <b>precipitación en milímetros de agua</b>. Para convertirla en nieve a cada altitud:</p>
+<ol style="padding-left:22px">
+ <li><b>¿Lluvia o nieve?</b> Se mira la temperatura del aire a la altitud deseada, hora a hora. Se usan los niveles de altitud del modelo y no su temperatura «en el suelo», porque su relieve está demasiado suavizado.</li>
+ <li><b>¿Cuántos centímetros por milímetro?</b> 1 cm por mm hacia 0 °C. La nieve fría es más ligera, así que se sube poco a poco hasta 1,35 cm por mm con mucho frío. Estos valores salen de los episodios medidos en el pueblo.</li>
+ <li><b>Corrección por altitud.</b> El pueblo recibe menos de lo que anuncia la celda del modelo: se conserva el 65 % de la precipitación abajo (576 m), el 100 % en la cumbre, y una transición regular entre ambas. Eso da un 82 % aproximadamente a media montaña.</li>
+</ol>
+<p>El resultado es <b>nieve nueva antes de asentarse</b>: lo que cae, no el espesor en el suelo, que se compacta.</p>
+<p class="mute">El factor del pueblo (65 %) se ha medido durante dos inviernos. El de media montaña es una <b>hipótesis provisional</b>. Se ajustará con los partes de nieve que publica la estación de esquí.</p>
+
+<h2>La cifra principal: la mediana de los modelos</h2>
+<p>Para cada día y cada altitud se calcula la nieve prevista por seis fuentes:</p>
+<ul>
+ <li>los cinco modelos ECMWF, JMA GSM, JMA MSM, ICON y GFS;</li>
+ <li>el valor central de las 51 versiones de ECMWF ENS.</li>
+</ul>
+<p>La cifra que se muestra es la <b>mediana</b>, el valor del medio. Un modelo aislado que se dispara no puede arrastrar la cifra él solo. Cada modelo solo cuenta en los días que cubre: hay seis fuentes los tres primeros días y luego menos según avanza el plazo (tres más allá de 11 días).</p>
+<h3>Acumulados y franjas</h3>
+<ul>
+ <li><b>Los acumulados se suman.</b> El acumulado de 72 h o de 7 días es la suma de las cifras diarias.</li>
+ <li><b>Las franjas se reparten la cifra del día.</b> La mañana, la tarde y la noche reciben cada una una parte, según el momento en que los modelos sitúan la nieve de media. La noche se extiende a la mañana siguiente, de ahí pequeñas diferencias.</li>
+ <li><b>Las «72 h» empiezan a la hora del cálculo</b>, no a medianoche.</li>
+</ul>
+<h3>Rango y probabilidades</h3>
+<p>Salen de las 51 versiones de ECMWF ENS, lanzadas con condiciones de partida ligeramente distintas.</p>
+<ul>
+ <li>El <b>rango</b> va del valor 10 al valor 90 de cada 100: hay 1 probabilidad entre 10 de tener menos y 1 entre 10 de tener más.</li>
+ <li>Los <b>porcentajes</b> («80 % de probabilidad de superar 20 cm») son la parte de las 51 versiones que supera ese umbral.</li>
+ <li>Si todos los demás modelos quedan por encima o por debajo de ECMWF, la mediana puede salirse del rango. Es raro, y ya es una información: ECMWF está solo en su opinión.</li>
+</ul>
+<h3>Cuando los modelos no coinciden</h3>
+<p>El resumen de la parte superior de la página lo indica, para los 5 próximos días en la cumbre. Hace falta una diferencia de al menos 10 cm entre el modelo más bajo y el más alto, que además sea al menos la mitad de la mediana. Ejemplo: «Modelos divididos para el dom. 20: de 5 cm (JMA MSM) a 21 cm (ECMWF) en la cumbre».</p>
+
+<h2>Temperatura e isoterma 0 °C</h2>
+<ul>
+ <li><b>Isoterma 0 °C</b>: la altitud a la que el aire está a 0 °C.
+  <ul>
+   <li>En la página es el mínimo y el máximo del día, según ECMWF ENS.</li>
+   <li>En el widget es su valor <b>mientras nieva o llueve</b>, según la mediana de los modelos. Es la que dice si llueve o nieva; guion los días secos.</li>
+   <li>Se indica lluvia cuando la isoterma supera la altitud en más de 250 m: la nieve se funde al caer en los últimos 250 m aproximadamente.</li>
+  </ul>
+ </li>
+ <li><b>Temperatura máxima a media montaña</b>: la temperatura del aire más alta a 1108 m. Por encima de 0 °C, la nieve se vuelve pesada y luego forma costra al volver a helarse.</li>
+</ul>
+
+<h2>Niveles de alerta</h2>
+<div class="scroll"><table>
+<tr><th>Nivel</th><th>Cuándo</th></tr>
+<tr><td>⚪ Calma</td><td>Nada destacable en el horizonte.</td></tr>
+<tr><td>🟠 Vigilancia</td><td>Al menos un 30 % de probabilidad de 20 cm en la cumbre en 3 días, dentro de 2 a 6 días. O más de 1 probabilidad entre 2 de superar 20 cm en 7 días.</td></tr>
+<tr><td>🔴 Alerta de nieve</td><td>Al menos un 50 % de probabilidad de 20 cm en la cumbre en 72 h, o un aviso oficial de la JMA por nevadas intensas.</td></tr>
+<tr><td>❄️ Nevando ahora</td><td>Al menos 2 cm medidos en el pueblo en 6 h.</td></tr>
+</table></div>
+<p>«Powder day»: al menos 15 cm medidos en el pueblo en 24 h. Arriba suele caer entre 1,5 y 2 veces más.</p>
+
+<h2>Actualizaciones</h2>
+<p>El cálculo se hace 9 veces al día (hora de Japón), ajustado a la salida de las nuevas versiones de los modelos:</p>
+<p class="num" style="font-size:19px">02:30 · 05:30 · 08:30 · 10:30 · 13:00 · 15:00 · 17:30 · 20:30 · 22:30</p>
+<p>La fecha y la hora del último cálculo están arriba de la página. Las versiones de cada modelo utilizadas están abajo.</p>
+<p>Más allá de 5–7 días, las previsiones cambian mucho de un día para otro. Las tendencias de las semanas 2 a 5 solo vienen de los conjuntos (ECMWF y luego GFS): indican un ambiente general, no episodios concretos.</p>
+
+<h2>Cuánto vale</h2>
+<p>La única comprobación posible con datos pasados se hace <b>en el pueblo</b>, donde una estación mide la nieve. No existen mediciones en altura de los inviernos anteriores.</p>
+<p>Método: se toman las previsiones hechas la víspera (mediana de los modelos) y se comparan con la nieve medida, durante dos inviernos.</p>
+<div class="scroll"><table>
+<tr><th></th><th>2024/25</th><th>2025/26</th></tr>
+<tr><td>Acumulado de la temporada, previsto / medido</td><td class="num">625 / 598 cm</td><td class="num">435 / 435 cm</td></tr>
+<tr><td>Error medio en un día</td><td class="num">5,9 cm</td><td class="num">6,8 cm</td></tr>
+<tr><td>Error medio en 72 h</td><td class="num">7,4 cm</td><td class="num">7,5 cm</td></tr>
+<tr><td>Episodios de 10 cm o más no previstos</td><td class="num">2</td><td class="num">1</td></tr>
+<tr><td>Falsas alarmas</td><td class="num">11</td><td class="num">7</td></tr>
+</table></div>
+<p class="mute">Con prudencia. La corrección por altitud se ajustó con estos mismos dos inviernos, lo que favorece el resultado. Hay prevista una comprobación con datos nuevos durante la temporada. Las cifras de media montaña y de la cumbre no están verificadas.</p>
+
+<h2>Límites que conviene conocer</h2>
+<ul>
+ <li><b>Los modelos ven mal el relieve.</b> Con mallas de 5 a 55 km, suavizan las montañas y sitúan mal las bandas de nieve que llegan del mar de Japón. Una misma previsión puede fallar Nozawa por unos pocos kilómetros.</li>
+ <li><b>Más allá de 3 días, la hora exacta de las nevadas es incierta</b>, y las franjas aún más que los días.</li>
+ <li><b>El viento no se tiene en cuenta</b>: desplaza la nieve y la acumula en algunas laderas.</li>
+ <li><b>No es un boletín de aludes.</b> Para la seguridad, siga los avisos de la JMA, las indicaciones de las pistas y de las patrullas.</li>
+</ul>
+
+<footer>
+ Cálculo personal en una Raspberry Pi, a partir de los datos públicos de Open-Meteo (ECMWF, JMA, DWD, NOAA) y de la JMA. Sin garantía.
+ <a href="./">Volver a la previsión</a>.
+</footer>
+</main>
+</div>
+<script>
+{
+const LANGS=['fr','en','es'],TITLES={fr:'Méthode · Neige à Nozawa Onsen',en:'Method · Nozawa Onsen snow',es:'Método · Nieve en Nozawa Onsen'};
+const pick=()=>{try{const l=localStorage.getItem('nz-lang');if(LANGS.includes(l))return l}catch(e){}
+ for(const l of (navigator.languages||[navigator.language||'en'])){const b=String(l).slice(0,2).toLowerCase();if(LANGS.includes(b))return b}return 'en'};
+const show=lg=>{document.documentElement.lang=lg;document.title=TITLES[lg];
+ document.querySelectorAll('.lv').forEach(el=>{el.hidden=el.lang!==lg});
+ document.querySelectorAll('.langs').forEach(el=>{el.innerHTML=LANGS.map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===lg}" lang="${l}">${l.toUpperCase()}</button>`).join('')})};
+document.addEventListener('click',e=>{const b=e.target.closest('.langs button[data-l]');if(!b)return;try{localStorage.setItem('nz-lang',b.dataset.l)}catch(_){}show(b.dataset.l)});
+show(pick());
+}
+</script>
+</body>
+</html>
