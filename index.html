@@ -100,7 +100,7 @@ table.g{border-collapse:collapse;font-size:15px;min-width:100%}
  <section class="two">
   <div class="card brief" id="brief"><h2 data-t="brief"></h2><p class="mute">…</p></div>
   <div class="card"><h2 id="dtitle"></h2><div class="days" id="days"></div>
-   <h2 style="margin-top:18px" data-t="weeksT"></h2><div id="weeks"></div></div>
+   <h2 style="margin-top:18px" data-t="weeksT"></h2><p class="mute" style="font-size:13px;margin:-4px 0 8px" data-t="weeksNote"></p><div id="weeks"></div></div>
  </section>
 
 <style>
@@ -125,7 +125,7 @@ const TX={
   note:"Neige fraîche avant tassement : médiane des modèles ; fourchette : 8 chances sur 10 d'être dedans. Vent : direction d'où il vient.",how:"Comment c'est calculé",
   brief:'En bref',noBrief:'Pas de résumé dans ces données.',since:'Depuis ',yesterday:'hier',ref:'Référence : prévision du {wd} {d} {m} à {t}',
   measured:'Mesuré au village (station JMA, {time}) : {depth} cm au sol, {fresh} cm en 24 h{temp}.',jma:'Avis JMA : ',
-  d14:'14 jours · {alt}',weeksT:'Semaines suivantes, au sommet',week:'Semaine',noData:'Pas de données.',noTrend:'Pas de tendance.',
+  d14:'14 jours · {alt}',weeksT:'Semaines suivantes, au sommet',weeksNote:"Total de la semaine selon les scénarios : plus élevé que la somme des jours, car loin à l'avance les scénarios placent la neige à des dates différentes.",week:'Semaine',noData:'Pas de données.',noTrend:'Pas de tendance.',
   range:'fourchette',iso:'isotherme',atMid:'à mi-pente',today:"Aujourd'hui",h72:'72 h',d7:'7 jours',
   gridSoon:'La grille matin, après-midi et nuit arrive avec le prochain calcul du Pi.',
   rows:{snow:'Neige cm',range:'fourchette',rain:'Pluie mm',tmax:'T° max',tmin:'T° min',iso:'Isotherme m',wind:'Vent km/h',cloud:'Nuages'},
@@ -139,7 +139,7 @@ const TX={
   note:'Fresh snow before settling: median of the models; range: 8 chances out of 10 of being inside. Wind: direction it comes from.',how:"How it's calculated",
   brief:'In short',noBrief:'No summary in this data.',since:'Since ',yesterday:'yesterday',ref:'Reference: forecast of {wd} {d} {m} at {t}',
   measured:'Measured in the village (JMA station, {time}): {depth} cm on the ground, {fresh} cm in 24 h{temp}.',jma:'JMA advisories: ',
-  d14:'14 days · {alt}',weeksT:'Following weeks, at the summit',week:'Week',noData:'No data.',noTrend:'No trend.',
+  d14:'14 days · {alt}',weeksT:'Following weeks, at the summit',weeksNote:'Weekly total across the scenarios: higher than the sum of the days, because far ahead the scenarios put the snow on different dates.',week:'Week',noData:'No data.',noTrend:'No trend.',
   range:'range',iso:'freezing level',atMid:'mid-mountain',today:'Today',h72:'72 h',d7:'7 days',
   gridSoon:"The morning, afternoon and night grid comes with the Pi's next run.",
   rows:{snow:'Snow cm',range:'range',rain:'Rain mm',tmax:'Max °C',tmin:'Min °C',iso:'Freezing lvl m',wind:'Wind km/h',cloud:'Clouds'},
@@ -153,7 +153,7 @@ const TX={
   note:'Nieve nueva antes de asentarse: mediana de los modelos; rango: 8 de cada 10 probabilidades de quedar dentro. Viento: dirección de la que viene.',how:'Cómo se calcula',
   brief:'En resumen',noBrief:'No hay resumen en estos datos.',since:'Desde ',yesterday:'ayer',ref:'Referencia: previsión del {wd} {d} {m} a las {t}',
   measured:'Medido en el pueblo (estación JMA, {time}): {depth} cm en el suelo, {fresh} cm en 24 h{temp}.',jma:'Avisos JMA: ',
-  d14:'14 días · {alt}',weeksT:'Semanas siguientes, en la cumbre',week:'Semana',noData:'Sin datos.',noTrend:'Sin tendencia.',
+  d14:'14 días · {alt}',weeksT:'Semanas siguientes, en la cumbre',weeksNote:'Total de la semana según los escenarios: más alto que la suma de los días, porque con tanta antelación los escenarios sitúan la nieve en fechas distintas.',week:'Semana',noData:'Sin datos.',noTrend:'Sin tendencia.',
   range:'rango',iso:'isoterma',atMid:'a media montaña',today:'Hoy',h72:'72 h',d7:'7 días',
   gridSoon:'La tabla de mañana, tarde y noche llega con el próximo cálculo de la Pi.',
   rows:{snow:'Nieve cm',range:'rango',rain:'Lluvia mm',tmax:'Máx °C',tmin:'Mín °C',iso:'Isoterma m',wind:'Viento km/h',cloud:'Nubes'},
