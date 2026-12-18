@@ -92,7 +92,7 @@ table.g{border-collapse:collapse;font-size:15px;min-width:100%}
 .day{display:grid;grid-template-columns:62px minmax(0,1fr) 58px;gap:8px;align-items:center;font-size:14px}
 .bar{position:relative;height:18px;background:light-dark(#eef3f8,#1b2c3e);border-radius:4px}
 .bar i{position:absolute;top:0;bottom:0;left:0;background:var(--snow);border-radius:4px}
-.bar u{position:absolute;top:8px;height:2px;background:var(--snow);opacity:.45}
+.bar u{position:absolute;z-index:1;top:3px;height:12px;box-sizing:border-box;border-left:2px solid var(--ink);border-right:2px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat;opacity:.6}
 .day .v{font:700 17px "Barlow Condensed",sans-serif;text-align:right;color:var(--snow)}
 .day .iso{grid-column:2/4;font-size:12px;color:var(--mute);margin:-2px 0 4px}
 .wk{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:8px;align-items:center;margin-top:6px;font-size:14px}
