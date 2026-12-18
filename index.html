@@ -130,7 +130,7 @@ const TX={
   gridSoon:'La grille matin, après-midi et nuit arrive avec le prochain calcul du Pi.',
   rows:{snow:'Neige cm',range:'fourchette',rain:'Pluie mm',tmax:'T° max',tmin:'T° min',iso:'Isotherme m',wind:'Vent km/h',cloud:'Nuages'},
   calc:'Calcul du {when} (heure du Japon)',ago:' · il y a {h} h',level:'Vigilance : ',
-  foot:"Neige fraîche avant tassement ; médiane des modèles (ECMWF, JMA GSM, JMA MSM, ICON, GFS et médiane d'ECMWF ENS, chacun pour un) ; fourchette et probabilités : ECMWF ENS (51 simulations) ; vent et nuages : médiane des modèles. Sommet 1 650 m, mi-pente 1 108 m, village 576 m. Calcul : Raspberry Pi, à partir d'Open-Meteo (ECMWF, JMA, DWD ICON, NOAA GFS) et de la station JMA du village.",
+  foot:"Neige fraîche avant tassement ; jusqu'à J+3, médiane des modèles (ECMWF, JMA GSM, JMA MSM, ICON, GFS et médiane d'ECMWF ENS, chacun pour un), puis passage progressif aux ensembles réunis ECMWF ENS + GFS ENS (82 simulations) à partir de J+7 ; probabilités : ECMWF ENS ; vent et nuages : médiane des modèles. Sommet 1 650 m, mi-pente 1 108 m, village 576 m. Calcul : Raspberry Pi, à partir d'Open-Meteo (ECMWF, JMA, DWD ICON, NOAA GFS) et de la station JMA du village.",
   method:'Méthode',runs:'Versions des modèles : ',run:'run',avail:'disponible',japan:'(Japon)',missing:'Données manquantes : ',resort:'Station de ski',windFrom:'vent de',
   wx:{clair:'clair',nuageux:'nuageux',couvert:'couvert',neige:'neige','neige forte':'neige forte',pluie:'pluie','pluie forte':'pluie forte','pluie et neige':'pluie et neige'}},
  en:{loc:'en-GB',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -144,7 +144,7 @@ const TX={
   gridSoon:"The morning, afternoon and night grid comes with the Pi's next run.",
   rows:{snow:'Snow cm',range:'range',rain:'Rain mm',tmax:'Max °C',tmin:'Min °C',iso:'Freezing lvl m',wind:'Wind km/h',cloud:'Clouds'},
   calc:'Run of {when} (Japan time)',ago:' · {h} h ago',level:'Alert level: ',
-  foot:'Fresh snow before settling; median of the models (ECMWF, JMA GSM, JMA MSM, ICON, GFS and the ECMWF ENS median, one vote each); range and probabilities: ECMWF ENS (51 runs); wind and clouds: median of the models. Summit 1,650 m, mid-mountain 1,108 m, village 576 m. Computed on a Raspberry Pi from Open-Meteo (ECMWF, JMA, DWD ICON, NOAA GFS) and the JMA village station.',
+  foot:'Fresh snow before settling; up to D+3, median of the models (ECMWF, JMA GSM, JMA MSM, ICON, GFS and the ECMWF ENS median, one vote each), then a gradual switch to the combined ECMWF ENS + GFS ENS ensembles (82 runs) from D+7; probabilities: ECMWF ENS; wind and clouds: median of the models. Summit 1,650 m, mid-mountain 1,108 m, village 576 m. Computed on a Raspberry Pi from Open-Meteo (ECMWF, JMA, DWD ICON, NOAA GFS) and the JMA village station.',
   method:'Method',runs:'Model versions: ',run:'run',avail:'available',japan:'(Japan)',missing:'Missing data: ',resort:'Ski resort',windFrom:'wind from',
   wx:{clair:'clear',nuageux:'partly cloudy',couvert:'overcast',neige:'snow','neige forte':'heavy snow',pluie:'rain','pluie forte':'heavy rain','pluie et neige':'rain and snow'}},
  es:{loc:'es-ES',days:['dom.','lun.','mar.','mié.','jue.','vie.','sáb.'],months:['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sept.','oct.','nov.','dic.'],
@@ -158,7 +158,7 @@ const TX={
   gridSoon:'La tabla de mañana, tarde y noche llega con el próximo cálculo de la Pi.',
   rows:{snow:'Nieve cm',range:'rango',rain:'Lluvia mm',tmax:'Máx °C',tmin:'Mín °C',iso:'Isoterma m',wind:'Viento km/h',cloud:'Nubes'},
   calc:'Cálculo del {when} (hora de Japón)',ago:' · hace {h} h',level:'Nivel: ',
-  foot:'Nieve nueva antes de asentarse; mediana de los modelos (ECMWF, JMA GSM, JMA MSM, ICON, GFS y la mediana de ECMWF ENS, un voto cada uno); rango y probabilidades: ECMWF ENS (51 simulaciones); viento y nubes: mediana de los modelos. Cumbre 1650 m, media montaña 1108 m, pueblo 576 m. Calculado en una Raspberry Pi a partir de Open-Meteo (ECMWF, JMA, DWD ICON, NOAA GFS) y de la estación JMA del pueblo.',
+  foot:'Nieve nueva antes de asentarse; hasta D+3, mediana de los modelos (ECMWF, JMA GSM, JMA MSM, ICON, GFS y la mediana de ECMWF ENS, un voto cada uno), y luego paso progresivo a los conjuntos reunidos ECMWF ENS + GFS ENS (82 simulaciones) desde D+7; probabilidades: ECMWF ENS; viento y nubes: mediana de los modelos. Cumbre 1650 m, media montaña 1108 m, pueblo 576 m. Calculado en una Raspberry Pi a partir de Open-Meteo (ECMWF, JMA, DWD ICON, NOAA GFS) y de la estación JMA del pueblo.',
   method:'Método',runs:'Versiones de los modelos: ',run:'run',avail:'disponible',japan:'(Japón)',missing:'Datos que faltan: ',resort:'Estación de esquí',windFrom:'viento del',
   wx:{clair:'despejado',nuageux:'nuboso',couvert:'cubierto',neige:'nieve','neige forte':'nieve fuerte',pluie:'lluvia','pluie forte':'lluvia fuerte','pluie et neige':'lluvia y nieve'}}
 };

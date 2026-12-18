@@ -59,7 +59,7 @@ footer a,main a{color:var(--snow)}
 <div class="card">
 <h3 style="margin-top:4px">En bref</h3>
 <ul>
- <li>Le chiffre de neige affiché est la <b>médiane de six prévisions</b> : cinq grands modèles météo et la valeur centrale d'un sixième, ECMWF, qui tourne 51 fois.</li>
+ <li>Pour les 4 prochains jours, le chiffre de neige affiché est la <b>médiane de six prévisions</b> : cinq grands modèles météo et la valeur centrale d'un sixième, ECMWF, qui tourne 51 fois. Plus loin, on bascule progressivement vers <b>deux ensembles de scénarios réunis</b> (82 en tout), plus fiables à longue échéance.</li>
  <li>Il est converti en <b>centimètres de neige fraîche</b> pour trois altitudes, en tenant compte de la température et du fait qu'il tombe moins en bas.</li>
  <li>La <b>fourchette</b> et les <b>pourcentages</b> viennent des 51 versions du modèle ECMWF.</li>
  <li>Tout est recalculé <b>9 fois par jour</b>, juste après la sortie des nouvelles versions des modèles.</li>
@@ -81,6 +81,7 @@ footer a,main a{color:var(--snow)}
 <tr><th>Modèle</th><th>Producteur</th><th>Maille</th><th>Portée</th></tr>
 <tr><td>ECMWF</td><td>Centre européen</td><td class="num">≈ 25 km</td><td>15 jours</td></tr>
 <tr><td>ECMWF ENS</td><td>Centre européen, 51 versions</td><td class="num">≈ 25 km</td><td>15 jours</td></tr>
+<tr><td>GFS ENS</td><td>Météo américaine, 31 versions</td><td class="num">≈ 50 km</td><td>35 jours</td></tr>
 <tr><td>JMA GSM</td><td>Météo japonaise, modèle mondial</td><td class="num">≈ 55 km</td><td>11 jours</td></tr>
 <tr><td>JMA MSM</td><td>Météo japonaise, modèle régional</td><td class="num">≈ 5 km</td><td>3–4 jours</td></tr>
 <tr><td>ICON</td><td>Météo allemande (DWD)</td><td class="num">≈ 13 km</td><td>7,5 jours</td></tr>
@@ -105,7 +106,18 @@ footer a,main a{color:var(--snow)}
  <li>les cinq modèles ECMWF, JMA GSM, JMA MSM, ICON et GFS ;</li>
  <li>la valeur centrale des 51 versions d'ECMWF ENS.</li>
 </ul>
-<p>Le chiffre affiché est la <b>médiane</b>, c'est-à-dire la valeur du milieu. Un modèle isolé qui s'emballe ne peut donc pas tirer le chiffre à lui seul. Chaque modèle ne compte que sur les jours qu'il couvre : on a six sources les trois premiers jours, puis moins au fil de l'échéance (trois au-delà de 11 jours).</p>
+<p>Le chiffre affiché est la <b>médiane</b>, c'est-à-dire la valeur du milieu. Un modèle isolé qui s'emballe ne peut donc pas tirer le chiffre à lui seul. Chaque modèle ne compte que sur les jours qu'il couvre. Les cinq modèles comptent chacun pour un : rien ne prouve pour l'instant que l'un fasse mieux que les autres à Nozawa. Les poids seront réglés sur les mesures de l'hiver.</p>
+<h3>Selon l'échéance</h3>
+<p>À courte échéance, comparer des modèles différents apporte beaucoup : chacun voit le relief et le moment des chutes à sa façon. Plus loin, un modèle seul ne vaut guère mieux qu'un tirage au sort, et des ensembles de dizaines de scénarios sont plus fiables. Le chiffre du jour passe donc progressivement de l'un à l'autre :</p>
+<div class="scroll"><table>
+<tr><th>Échéance</th><th>Médiane des modèles</th><th>Ensembles réunis (ECMWF ENS + GFS ENS, 82 scénarios)</th></tr>
+<tr><td>Aujourd'hui à J+3</td><td class="num">100 %</td><td class="num">0 %</td></tr>
+<tr><td>J+4</td><td class="num">75 %</td><td class="num">25 %</td></tr>
+<tr><td>J+5</td><td class="num">50 %</td><td class="num">50 %</td></tr>
+<tr><td>J+6</td><td class="num">25 %</td><td class="num">75 %</td></tr>
+<tr><td>J+7 et au-delà</td><td class="num">0 %</td><td class="num">100 %</td></tr>
+</table></div>
+<p class="mute">Aucune de ces deux sources n'a encore été vérifiée sur le passé au-delà du lendemain. À plus d'une semaine, le chiffre d'un jour reste indicatif : le cumul de la semaine est plus parlant.</p>
 <h3>Cumuls et créneaux</h3>
 <ul>
  <li><b>Les cumuls s'additionnent.</b> Le cumul sur 72 h ou sur 7 jours est la somme des chiffres journaliers.</li>
@@ -113,11 +125,11 @@ footer a,main a{color:var(--snow)}
  <li><b>Les « 72 h » partent de l'heure du calcul</b>, pas de minuit.</li>
 </ul>
 <h3>Fourchette et probabilités</h3>
-<p>Elles viennent des 51 versions d'ECMWF ENS, lancées avec des conditions de départ légèrement différentes.</p>
+<p>Elles viennent des versions multiples d'un même modèle, lancées avec des conditions de départ légèrement différentes : les 51 d'ECMWF ENS, puis, à partir de J+4, de plus en plus les 82 des deux ensembles réunis.</p>
 <ul>
  <li>La <b>fourchette</b> va de la 10<sup>e</sup> à la 90<sup>e</sup> valeur sur 100 : il y a 1 chance sur 10 d'avoir moins, 1 sur 10 d'avoir plus.</li>
- <li>Les <b>pourcentages</b> (« 80 % de chances de dépasser 20 cm ») sont la part des 51 versions qui dépassent ce seuil.</li>
- <li>Si tous les autres modèles sont d'un côté d'ECMWF, la médiane peut sortir de la fourchette. C'est rare, et c'est une information en soi : ECMWF est seul de son avis.</li>
+ <li>Les <b>pourcentages</b> (« 80 % de chances de dépasser 20 cm ») sont la part des 51 versions d'ECMWF ENS qui dépassent ce seuil.</li>
+ <li>Dans les premiers jours, si tous les autres modèles sont d'un côté d'ECMWF, la médiane peut sortir de la fourchette. C'est rare, et c'est une information en soi : ECMWF est seul de son avis. À partir de J+7, médiane et fourchette viennent des mêmes 82 scénarios.</li>
 </ul>
 <h3>Quand les modèles ne sont pas d'accord</h3>
 <p>Le résumé en tête de page le signale, pour les 5 prochains jours au sommet. Il faut un écart d'au moins 10 cm entre le modèle le plus bas et le plus haut, représentant aussi au moins la moitié de la médiane. Exemple : « Modèles partagés pour dim. 20 : de 5 cm (JMA MSM) à 21 cm (ECMWF) au sommet ».</p>
@@ -148,7 +160,7 @@ footer a,main a{color:var(--snow)}
 <p>Le calcul tourne 9 fois par jour (heure du Japon), calé sur la sortie des nouvelles versions des modèles :</p>
 <p class="num" style="font-size:19px">2 h 30 · 5 h 30 · 8 h 30 · 10 h 30 · 13 h · 15 h · 17 h 30 · 20 h 30 · 22 h 30</p>
 <p>La date et l'heure du dernier calcul sont en haut de la page. Les versions de chaque modèle utilisées sont en bas.</p>
-<p>Après 5–7 jours, les prévisions changent beaucoup d'un jour à l'autre. Les tendances des semaines 2 à 5 ne viennent que des ensembles (ECMWF, puis GFS) : elles indiquent une ambiance, pas des épisodes.</p>
+<p>Après 5–7 jours, les prévisions changent beaucoup d'un jour à l'autre. Les tendances des semaines suivantes viennent des ensembles : les deux réunis pour la semaine 2, GFS ENS seul pour les semaines 3 à 5. Elles indiquent une ambiance, pas des épisodes.</p>
 
 <h2>Ce que ça vaut</h2>
 <p>La seule vérification possible sur le passé se fait <b>au village</b>, où une station mesure la neige. Il n'existe aucune mesure en altitude sur les hivers précédents.</p>
@@ -191,7 +203,7 @@ footer a,main a{color:var(--snow)}
 <div class="card">
 <h3 style="margin-top:4px">In short</h3>
 <ul>
- <li>The snow figure shown is the <b>median of six forecasts</b>: five major weather models, plus the central value of a sixth, ECMWF, which runs 51 times.</li>
+ <li>For the next 4 days, the snow figure shown is the <b>median of six forecasts</b>: five major weather models, plus the central value of a sixth, ECMWF, which runs 51 times. Further out, it gradually switches to <b>two combined ensembles of scenarios</b> (82 in all), which are more reliable at long range.</li>
  <li>It is turned into <b>centimetres of fresh snow</b> for three altitudes, taking into account temperature and the fact that less falls lower down.</li>
  <li>The <b>range</b> and the <b>percentages</b> come from the 51 runs of the ECMWF model.</li>
  <li>Everything is recalculated <b>9 times a day</b>, right after new model versions come out.</li>
@@ -213,6 +225,7 @@ footer a,main a{color:var(--snow)}
 <tr><th>Model</th><th>Producer</th><th>Grid</th><th>Range</th></tr>
 <tr><td>ECMWF</td><td>European Centre</td><td class="num">≈ 25 km</td><td>15 days</td></tr>
 <tr><td>ECMWF ENS</td><td>European Centre, 51 runs</td><td class="num">≈ 25 km</td><td>15 days</td></tr>
+<tr><td>GFS ENS</td><td>US weather service, 31 runs</td><td class="num">≈ 50 km</td><td>35 days</td></tr>
 <tr><td>JMA GSM</td><td>Japan Meteorological Agency, global model</td><td class="num">≈ 55 km</td><td>11 days</td></tr>
 <tr><td>JMA MSM</td><td>Japan Meteorological Agency, regional model</td><td class="num">≈ 5 km</td><td>3–4 days</td></tr>
 <tr><td>ICON</td><td>German weather service (DWD)</td><td class="num">≈ 13 km</td><td>7.5 days</td></tr>
@@ -237,7 +250,18 @@ footer a,main a{color:var(--snow)}
  <li>the five models ECMWF, JMA GSM, JMA MSM, ICON and GFS;</li>
  <li>the central value of the 51 runs of ECMWF ENS.</li>
 </ul>
-<p>The figure shown is the <b>median</b>, the middle value. A single model running wild cannot pull the figure on its own. Each model only counts on the days it covers: six sources for the first three days, then fewer as the lead time grows (three beyond 11 days).</p>
+<p>The figure shown is the <b>median</b>, the middle value. A single model running wild cannot pull the figure on its own. Each model only counts on the days it covers. The five models count equally: so far nothing shows that one does better than the others at Nozawa. Weights will be tuned on this winter's measurements.</p>
+<h3>By lead time</h3>
+<p>At short range, comparing different models adds a lot: each sees the terrain and the timing of snowfall in its own way. Further out, a single model is little better than a coin toss, and ensembles of dozens of scenarios are more reliable. So the daily figure moves gradually from one to the other:</p>
+<div class="scroll"><table>
+<tr><th>Lead time</th><th>Median of the models</th><th>Combined ensembles (ECMWF ENS + GFS ENS, 82 scenarios)</th></tr>
+<tr><td>Today to D+3</td><td class="num">100%</td><td class="num">0%</td></tr>
+<tr><td>D+4</td><td class="num">75%</td><td class="num">25%</td></tr>
+<tr><td>D+5</td><td class="num">50%</td><td class="num">50%</td></tr>
+<tr><td>D+6</td><td class="num">25%</td><td class="num">75%</td></tr>
+<tr><td>D+7 and beyond</td><td class="num">0%</td><td class="num">100%</td></tr>
+</table></div>
+<p class="mute">Neither source has been checked against past data beyond the next day. More than a week out, a single day's figure is only indicative: the weekly total says more.</p>
 <h3>Totals and time slots</h3>
 <ul>
  <li><b>Totals add up.</b> The 72 h or 7-day total is the sum of the daily figures.</li>
@@ -245,11 +269,11 @@ footer a,main a{color:var(--snow)}
  <li><b>"72 h" starts at the time of the run</b>, not at midnight.</li>
 </ul>
 <h3>Range and probabilities</h3>
-<p>They come from the 51 runs of ECMWF ENS, started from slightly different initial conditions.</p>
+<p>They come from multiple runs of the same model, started from slightly different initial conditions: the 51 runs of ECMWF ENS, then, from D+4, increasingly the 82 runs of the two combined ensembles.</p>
 <ul>
  <li>The <b>range</b> goes from the 10th to the 90th value out of 100: a 1 in 10 chance of less, 1 in 10 of more.</li>
- <li>The <b>percentages</b> ("80% chance of more than 20 cm") are the share of the 51 runs above that threshold.</li>
- <li>If all the other models are on one side of ECMWF, the median can fall outside the range. It is rare, and it tells you something: ECMWF stands alone.</li>
+ <li>The <b>percentages</b> ("80% chance of more than 20 cm") are the share of the 51 ECMWF ENS runs above that threshold.</li>
+ <li>In the first days, if all the other models are on one side of ECMWF, the median can fall outside the range. It is rare, and it tells you something: ECMWF stands alone. From D+7, median and range come from the same 82 scenarios.</li>
 </ul>
 <h3>When the models disagree</h3>
 <p>The summary at the top of the page flags it, for the next 5 days at the summit. It takes a gap of at least 10 cm between the lowest and the highest model, which must also be at least half the median. Example: "Models disagree for Sun 20: 5 cm (JMA MSM) to 21 cm (ECMWF) at the summit".</p>
@@ -280,7 +304,7 @@ footer a,main a{color:var(--snow)}
 <p>The calculation runs 9 times a day (Japan time), timed to the release of new model versions:</p>
 <p class="num" style="font-size:19px">02:30 · 05:30 · 08:30 · 10:30 · 13:00 · 15:00 · 17:30 · 20:30 · 22:30</p>
 <p>The date and time of the last run are at the top of the page. The version of each model used is at the bottom.</p>
-<p>Beyond 5–7 days, forecasts change a lot from one day to the next. The trends for weeks 2 to 5 come only from the ensembles (ECMWF, then GFS): they give a general feel, not specific snowfalls.</p>
+<p>Beyond 5–7 days, forecasts change a lot from one day to the next. The trends for the following weeks come from the ensembles: both combined for week 2, GFS ENS alone for weeks 3 to 5. They give a general feel, not specific snowfalls.</p>
 
 <h2>How good is it</h2>
 <p>The only check possible on past data is <b>in the village</b>, where a station measures snow. There are no altitude measurements for past winters.</p>
@@ -323,7 +347,7 @@ footer a,main a{color:var(--snow)}
 <div class="card">
 <h3 style="margin-top:4px">En resumen</h3>
 <ul>
- <li>La cifra de nieve que se muestra es la <b>mediana de seis previsiones</b>: cinco grandes modelos meteorológicos y el valor central de un sexto, ECMWF, que se calcula 51 veces.</li>
+ <li>Para los 4 próximos días, la cifra de nieve que se muestra es la <b>mediana de seis previsiones</b>: cinco grandes modelos meteorológicos y el valor central de un sexto, ECMWF, que se calcula 51 veces. Más allá, se pasa poco a poco a <b>dos conjuntos de escenarios reunidos</b> (82 en total), más fiables a largo plazo.</li>
  <li>Se convierte en <b>centímetros de nieve nueva</b> para tres altitudes, teniendo en cuenta la temperatura y que abajo cae menos.</li>
  <li>El <b>rango</b> y los <b>porcentajes</b> salen de las 51 versiones del modelo ECMWF.</li>
  <li>Todo se recalcula <b>9 veces al día</b>, justo después de que salgan las nuevas versiones de los modelos.</li>
@@ -345,6 +369,7 @@ footer a,main a{color:var(--snow)}
 <tr><th>Modelo</th><th>Productor</th><th>Malla</th><th>Alcance</th></tr>
 <tr><td>ECMWF</td><td>Centro europeo</td><td class="num">≈ 25 km</td><td>15 días</td></tr>
 <tr><td>ECMWF ENS</td><td>Centro europeo, 51 versiones</td><td class="num">≈ 25 km</td><td>15 días</td></tr>
+<tr><td>GFS ENS</td><td>Servicio meteorológico de EE. UU., 31 versiones</td><td class="num">≈ 50 km</td><td>35 días</td></tr>
 <tr><td>JMA GSM</td><td>Agencia meteorológica japonesa, modelo global</td><td class="num">≈ 55 km</td><td>11 días</td></tr>
 <tr><td>JMA MSM</td><td>Agencia meteorológica japonesa, modelo regional</td><td class="num">≈ 5 km</td><td>3–4 días</td></tr>
 <tr><td>ICON</td><td>Servicio meteorológico alemán (DWD)</td><td class="num">≈ 13 km</td><td>7,5 días</td></tr>
@@ -369,7 +394,18 @@ footer a,main a{color:var(--snow)}
  <li>los cinco modelos ECMWF, JMA GSM, JMA MSM, ICON y GFS;</li>
  <li>el valor central de las 51 versiones de ECMWF ENS.</li>
 </ul>
-<p>La cifra que se muestra es la <b>mediana</b>, el valor del medio. Un modelo aislado que se dispara no puede arrastrar la cifra él solo. Cada modelo solo cuenta en los días que cubre: hay seis fuentes los tres primeros días y luego menos según avanza el plazo (tres más allá de 11 días).</p>
+<p>La cifra que se muestra es la <b>mediana</b>, el valor del medio. Un modelo aislado que se dispara no puede arrastrar la cifra él solo. Cada modelo solo cuenta en los días que cubre. Los cinco modelos cuentan lo mismo: por ahora nada demuestra que uno acierte más que los otros en Nozawa. Los pesos se ajustarán con las mediciones de este invierno.</p>
+<h3>Según el plazo</h3>
+<p>A corto plazo, comparar modelos distintos aporta mucho: cada uno ve el relieve y el momento de las nevadas a su manera. Más adelante, un modelo solo apenas vale más que el azar, y los conjuntos de decenas de escenarios son más fiables. Por eso la cifra del día pasa poco a poco de uno a otro:</p>
+<div class="scroll"><table>
+<tr><th>Plazo</th><th>Mediana de los modelos</th><th>Conjuntos reunidos (ECMWF ENS + GFS ENS, 82 escenarios)</th></tr>
+<tr><td>Hoy a D+3</td><td class="num">100 %</td><td class="num">0 %</td></tr>
+<tr><td>D+4</td><td class="num">75 %</td><td class="num">25 %</td></tr>
+<tr><td>D+5</td><td class="num">50 %</td><td class="num">50 %</td></tr>
+<tr><td>D+6</td><td class="num">25 %</td><td class="num">75 %</td></tr>
+<tr><td>D+7 y más</td><td class="num">0 %</td><td class="num">100 %</td></tr>
+</table></div>
+<p class="mute">Ninguna de las dos fuentes se ha verificado todavía con datos pasados más allá del día siguiente. A más de una semana, la cifra de un día es solo orientativa: el acumulado de la semana dice más.</p>
 <h3>Acumulados y franjas</h3>
 <ul>
  <li><b>Los acumulados se suman.</b> El acumulado de 72 h o de 7 días es la suma de las cifras diarias.</li>
@@ -377,11 +413,11 @@ footer a,main a{color:var(--snow)}
  <li><b>Las «72 h» empiezan a la hora del cálculo</b>, no a medianoche.</li>
 </ul>
 <h3>Rango y probabilidades</h3>
-<p>Salen de las 51 versiones de ECMWF ENS, lanzadas con condiciones de partida ligeramente distintas.</p>
+<p>Salen de varias versiones de un mismo modelo, lanzadas con condiciones de partida ligeramente distintas: las 51 de ECMWF ENS y luego, a partir de D+4, cada vez más las 82 de los dos conjuntos reunidos.</p>
 <ul>
  <li>El <b>rango</b> va del valor 10 al valor 90 de cada 100: hay 1 probabilidad entre 10 de tener menos y 1 entre 10 de tener más.</li>
- <li>Los <b>porcentajes</b> («80 % de probabilidad de superar 20 cm») son la parte de las 51 versiones que supera ese umbral.</li>
- <li>Si todos los demás modelos quedan por encima o por debajo de ECMWF, la mediana puede salirse del rango. Es raro, y ya es una información: ECMWF está solo en su opinión.</li>
+ <li>Los <b>porcentajes</b> («80 % de probabilidad de superar 20 cm») son la parte de las 51 versiones de ECMWF ENS que supera ese umbral.</li>
+ <li>En los primeros días, si todos los demás modelos quedan por encima o por debajo de ECMWF, la mediana puede salirse del rango. Es raro, y ya es una información: ECMWF está solo en su opinión. A partir de D+7, mediana y rango salen de los mismos 82 escenarios.</li>
 </ul>
 <h3>Cuando los modelos no coinciden</h3>
 <p>El resumen de la parte superior de la página lo indica, para los 5 próximos días en la cumbre. Hace falta una diferencia de al menos 10 cm entre el modelo más bajo y el más alto, que además sea al menos la mitad de la mediana. Ejemplo: «Modelos divididos para el dom. 20: de 5 cm (JMA MSM) a 21 cm (ECMWF) en la cumbre».</p>
@@ -412,7 +448,7 @@ footer a,main a{color:var(--snow)}
 <p>El cálculo se hace 9 veces al día (hora de Japón), ajustado a la salida de las nuevas versiones de los modelos:</p>
 <p class="num" style="font-size:19px">02:30 · 05:30 · 08:30 · 10:30 · 13:00 · 15:00 · 17:30 · 20:30 · 22:30</p>
 <p>La fecha y la hora del último cálculo están arriba de la página. Las versiones de cada modelo utilizadas están abajo.</p>
-<p>Más allá de 5–7 días, las previsiones cambian mucho de un día para otro. Las tendencias de las semanas 2 a 5 solo vienen de los conjuntos (ECMWF y luego GFS): indican un ambiente general, no episodios concretos.</p>
+<p>Más allá de 5–7 días, las previsiones cambian mucho de un día para otro. Las tendencias de las semanas siguientes vienen de los conjuntos: los dos reunidos para la semana 2 y GFS ENS solo para las semanas 3 a 5. Indican un ambiente general, no episodios concretos.</p>
 
 <h2>Cuánto vale</h2>
 <p>La única comprobación posible con datos pasados se hace <b>en el pueblo</b>, donde una estación mide la nieve. No existen mediciones en altura de los inviernos anteriores.</p>
