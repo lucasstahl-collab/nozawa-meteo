@@ -262,7 +262,7 @@ function renderDays(){
    `<div class="iso">${T.range} ${cm(q[0])}–${cm(q[2])} cm${iso?` · ${T.iso} ${m50(iso[0])}–${m50(iso[1])} m${d.isotherme_incertain?' ⚠️':''}`:''}${t!=null?` · <span class="${t>0?'warm':''}">${t>0?'+':''}${t} °C ${T.atMid}</span>`:''}</div></div>`};
  const W=D.semaines||[];
  const wval=w=>w?((w.valeurs&&w.valeurs[alt])||(alt==='Sommet'?w.sommet_cm:null)):null;
- const head=(n,from,to,q,note)=>`<div class="wkh"><span><b>${T.week} ${n}</b> <span class="mute">(${span(from,to)})</span></span><span class="v">${q?cm(q[1])+' cm':'–'}</span>`+
+ const head=(n,from,to,q,note)=>`<div class="wkh"><span><b>${T.week} ${n}</b><span class="mute" style="margin-left:6px">(${span(from,to)})</span></span><span class="v">${q?cm(q[1])+' cm':'–'}</span>`+
    `<div class="iso">${q?`${T.range} ${cm(q[0])}–${cm(q[2])} cm · `:''}${note}</div></div>`;
  const A=(D.altitudes||[]).find(x=>x.nom===alt)||{};
  const w1=days.slice(0,7),w2=days.slice(7,14),wk2=W.find(w=>/2$/.test(w.periode));
