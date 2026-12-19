@@ -86,6 +86,7 @@ table.g{border-collapse:collapse;font-size:15px;min-width:100%}
 @media(min-width:860px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .brief p{margin:0 0 8px}
+.brief .bt{font-weight:600}
 .brief ul{margin:0;padding-left:18px}
 .brief li{margin-bottom:4px}
 .days{display:grid;gap:4px}
@@ -239,7 +240,7 @@ function renderGrid(){
 function renderBrief(){
  const b=tr().brief||D.brief;
  if(!b){$('brief').innerHTML=`<h2>${T.brief}</h2><p class="mute">${T.noBrief}</p>`;return}
- let h=`<h2>${T.brief}</h2><p>`+(b.situation||[]).map(esc).join(' ')+'</p>';
+ let h=`<h2>${T.brief}</h2>`+(b.sections&&b.sections.length?b.sections.map(x=>`<p><b class="bt">${esc(x.titre)}</b><br>${(x.lignes||[]).map(esc).join(' ')}</p>`).join(''):'<p>'+(b.situation||[]).map(esc).join(' ')+'</p>');
  const when=iso=>{if(!iso)return '';const t=new Date(iso);if(isNaN(t))return '';const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',weekday:'short',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit',hourCycle:'h23'}).formatToParts(t).map(x=>[x.type,x.value]));
   const wd=T.days[{Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday]];const m=+p.minute;
   const tt=LG==='fr'?`${+p.hour} h${m?' '+p.minute:''}`:`${String(p.hour).padStart(2,'0')}:${p.minute}`;
