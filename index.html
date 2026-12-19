@@ -90,7 +90,7 @@ table.g{border-collapse:collapse;font-size:15px;min-width:100%}
 .brief ul{margin:0;padding-left:18px}
 .brief li{margin-bottom:4px}
 .days{display:grid;gap:4px}
-.day{display:grid;grid-template-columns:62px minmax(0,1fr) 58px;gap:8px;align-items:center;font-size:14px}
+.day{display:grid;grid-template-columns:84px minmax(0,1fr) 58px;gap:8px;align-items:center;font-size:14px}
 .bar{position:relative;height:18px;background:light-dark(#eef3f8,#1b2c3e);border-radius:4px}
 .bar i{position:absolute;top:0;bottom:0;left:0;background:var(--snow);border-radius:4px}
 .bar u{position:absolute;z-index:1;top:3px;height:12px;box-sizing:border-box;border-left:2px solid var(--ink);border-right:2px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat;opacity:.6}
@@ -131,7 +131,7 @@ const TX={
   brief:'En bref',noBrief:'Pas de résumé dans ces données.',since:'Depuis ',yesterday:'hier',ref:'Référence : prévision du {wd} {d} {m} à {t}',
   measured:'Mesuré au village (station JMA, {time}) : {depth} cm au sol, {fresh} cm en 24 h{temp}.',jma:'Avis JMA : ',
   d14:'14 jours, semaine par semaine · {alt}',weeksT:'Semaines suivantes · {alt}',w1note:'somme des jours',w2note:'total de la semaine selon les scénarios, plus élevé que la somme des jours',weeksNote:"Total de la semaine selon les scénarios : plus élevé que la somme des jours, car loin à l'avance les scénarios placent la neige à des dates différentes.",week:'Semaine',noData:'Pas de données.',noTrend:'Pas de tendance.',
-  range:'fourchette',iso:'isotherme',atMid:'à mi-pente',today:"Aujourd'hui",h72:'72 h',d7:'7 jours',
+  range:'fourchette',iso:'isotherme',atMid:'à mi-pente',today:"Aujourd'hui",tomorrow:'Demain',h72:'72 h',d7:'7 jours',
   gridSoon:'La grille matin, après-midi et nuit arrive avec le prochain calcul du Pi.',
   rows:{snow:'Neige cm',range:'fourchette',rain:'Pluie mm',tmax:'T° max',tmin:'T° min',iso:'Isotherme m',wind:'Vent km/h',cloud:'Nuages'},
   calc:'Calcul du {when} (heure du Japon)',ago:' · il y a {h} h',level:'Vigilance : ',
@@ -145,7 +145,7 @@ const TX={
   brief:'In short',noBrief:'No summary in this data.',since:'Since ',yesterday:'yesterday',ref:'Reference: forecast of {wd} {d} {m} at {t}',
   measured:'Measured in the village (JMA station, {time}): {depth} cm on the ground, {fresh} cm in 24 h{temp}.',jma:'JMA advisories: ',
   d14:'14 days, week by week · {alt}',weeksT:'Following weeks · {alt}',w1note:'sum of the days',w2note:'weekly total across the scenarios, higher than the sum of the days',weeksNote:'Weekly total across the scenarios: higher than the sum of the days, because far ahead the scenarios put the snow on different dates.',week:'Week',noData:'No data.',noTrend:'No trend.',
-  range:'range',iso:'freezing level',atMid:'mid-mountain',today:'Today',h72:'72 h',d7:'7 days',
+  range:'range',iso:'freezing level',atMid:'mid-mountain',today:'Today',tomorrow:'Tomorrow',h72:'72 h',d7:'7 days',
   gridSoon:"The morning, afternoon and night grid comes with the Pi's next run.",
   rows:{snow:'Snow cm',range:'range',rain:'Rain mm',tmax:'Max °C',tmin:'Min °C',iso:'Freezing lvl m',wind:'Wind km/h',cloud:'Clouds'},
   calc:'Run of {when} (Japan time)',ago:' · {h} h ago',level:'Alert level: ',
@@ -159,7 +159,7 @@ const TX={
   brief:'En resumen',noBrief:'No hay resumen en estos datos.',since:'Desde ',yesterday:'ayer',ref:'Referencia: previsión del {wd} {d} {m} a las {t}',
   measured:'Medido en el pueblo (estación JMA, {time}): {depth} cm en el suelo, {fresh} cm en 24 h{temp}.',jma:'Avisos JMA: ',
   d14:'14 días, semana a semana · {alt}',weeksT:'Semanas siguientes · {alt}',w1note:'suma de los días',w2note:'total de la semana según los escenarios, más alto que la suma de los días',weeksNote:'Total de la semana según los escenarios: más alto que la suma de los días, porque con tanta antelación los escenarios sitúan la nieve en fechas distintas.',week:'Semana',noData:'Sin datos.',noTrend:'Sin tendencia.',
-  range:'rango',iso:'isoterma',atMid:'a media montaña',today:'Hoy',h72:'72 h',d7:'7 días',
+  range:'rango',iso:'isoterma',atMid:'a media montaña',today:'Hoy',tomorrow:'Mañana',h72:'72 h',d7:'7 días',
   gridSoon:'La tabla de mañana, tarde y noche llega con el próximo cálculo de la Pi.',
   rows:{snow:'Nieve cm',range:'rango',rain:'Lluvia mm',tmax:'Máx °C',tmin:'Mín °C',iso:'Isoterma m',wind:'Viento km/h',cloud:'Nubes'},
   calc:'Cálculo del {when} (hora de Japón)',ago:' · hace {h} h',level:'Nivel: ',
@@ -172,6 +172,7 @@ const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??'');
 const dec=LG=>LG==='en'?'.':',';
 const cm=v=>v==null?'–':(v<0.5?'0':v<10?(Math.round(v*2)/2).toString().replace('.',dec(LG)):Math.round(v).toString());
 const dayLabel=iso=>{const [y,m,d]=iso.split('-').map(Number);const dt=new Date(y,m-1,d);return T.days[dt.getDay()]+' '+d};
+const near=iso=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const t=new Date(Date.UTC(+p.year,+p.month-1,+p.day));const tk=[t,new Date(t.getTime()+864e5)].map(x=>x.toISOString().slice(0,10));return iso===tk[0]?T.today:iso===tk[1]?T.tomorrow:dayLabel(iso)};
 const m50=v=>v==null?'–':(Math.round(v/50)*50).toLocaleString(T.loc);
 const ALTS=['Sommet','Mi-pente','Village'];
 let D=null,alt='Sommet';
@@ -224,7 +225,7 @@ function renderGrid(){
  const cls=i=>first.has(i)?' class="d0"':'';
  const R=T.rows,D1=dec(LG);
  const row=(lab,fn,rc)=>`<tr${rc?` class="${rc}"`:''}><td>${lab}</td>${S.map((s,i)=>`<td${cls(i)}>${fn(s.valeurs[alt],s)}</td>`).join('')}</tr>`;
- let h='<thead><tr><th></th>'+groups.map(g=>`<th colspan="${g.n}" class="d0">${dayLabel(g.jour)}</th>`).join('')+'</tr>';
+ let h='<thead><tr><th></th>'+groups.map(g=>`<th colspan="${g.n}" class="d0">${near(g.jour)}</th>`).join('')+'</tr>';
  h+='<tr><th></th>'+S.map((s,i)=>`<th${cls(i)}>${T.slots[s.creneau]||esc(s.creneau)}</th>`).join('')+'</tr></thead><tbody>';
  h+=row('',v=>icon(v.temps));
  h+=row(R.snow,v=>{const x=v.neige_cm&&v.neige_cm[1];return x==null?'–':x<0.5?'<span class="z">–</span>':cm(x)},'sn');
@@ -259,7 +260,7 @@ function renderDays(){
  const md=iso=>{const [,m,d]=iso.split('-').map(Number);return {d,m:T.months[m-1]}};
  const span=(a,b)=>{if(!a||!b)return '';const A=md(a),B=md(b);return A.m===B.m?`${A.d}–${B.d} ${B.m}`:`${A.d} ${A.m} – ${B.d} ${B.m}`};
  const dayRow=d=>{const q=d.valeurs[alt].neige_cm;const iso=d.isotherme_m;const t=d.tmax_mi_pente_c;
-  return `<div class="day"><span>${dayLabel(d.date)}</span><div class="bar" aria-hidden="true"><u style="left:${q[0]/mx*100}%;width:${Math.max(0,(q[2]-q[0])/mx*100)}%"></u><i style="width:${q[1]/mx*100}%"></i></div><span class="v">${cm(q[1])} cm</span>`+
+  return `<div class="day"><span>${near(d.date)}</span><div class="bar" aria-hidden="true"><u style="left:${q[0]/mx*100}%;width:${Math.max(0,(q[2]-q[0])/mx*100)}%"></u><i style="width:${q[1]/mx*100}%"></i></div><span class="v">${cm(q[1])} cm</span>`+
    `<div class="iso">${T.range} ${cm(q[0])}–${cm(q[2])} cm${iso?` · ${T.iso} ${m50(iso[0])}–${m50(iso[1])} m${d.isotherme_incertain?' ⚠️':''}`:''}${t!=null?` · <span class="${t>0?'warm':''}">${t>0?'+':''}${t} °C ${T.atMid}</span>`:''}</div></div>`};
  const W=D.semaines||[];
  const wval=w=>w?((w.valeurs&&w.valeurs[alt])||(alt==='Sommet'?w.sommet_cm:null)):null;
