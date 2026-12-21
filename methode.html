@@ -87,7 +87,7 @@ footer a,main a{color:var(--snow)}
 <tr><td>ICON</td><td>Météo allemande (DWD)</td><td class="num">≈ 13 km</td><td>7,5 jours</td></tr>
 <tr><td>GFS</td><td>Météo américaine (NOAA)</td><td class="num">≈ 25 km</td><td>16 jours</td></tr>
 </table></div>
-<p>S'y ajoutent les <b>mesures de la station JMA du village</b> (hauteur de neige, température) et les <b>avis officiels JMA</b> pour Nozawa Onsen (fortes chutes de neige, avalanches).</p>
+<p>S'y ajoutent les <b>mesures de la station JMA du village</b> (hauteur de neige, précipitations, température, chaque heure), le <b>relevé du matin de la station de ski</b> (neige de la nuit à 616, 660 et 1 407 m) et les <b>avis officiels JMA</b> pour Nozawa Onsen (fortes chutes de neige, avalanches).</p>
 <p class="mute">Mailles et portées telles que les diffuse Open-Meteo. À titre de comparaison, Snow-forecast utilise GFS, d'après sa propre FAQ.</p>
 
 <h2>De la pluie prévue aux centimètres de neige</h2>
@@ -147,7 +147,7 @@ footer a,main a{color:var(--snow)}
    <li>La pluie est signalée quand l'isotherme dépasse l'altitude de plus de 250 m : la neige fond en tombant sur les derniers 250 m environ.</li>
   </ul>
  </li>
- <li><b>T° min et max à mi-pente</b> : les températures de l'air la plus basse et la plus haute de la journée (minuit à minuit) à 1 108 m. Au-dessus de 0 °C, la neige devient lourde, puis croûte en regelant. Un maximum positif peut venir de la nuit précédente : regardez le tableau par créneaux pour savoir quand.</li>
+ <li><b>T° min et max à mi-pente</b> : les températures de l'air la plus basse et la plus haute de la journée (minuit à minuit) à 1 108 m. Au-dessus de 0 °C, la neige devient lourde, puis croûte en regelant. Le résumé ne parle de redoux que si l'air dépasse 0 °C pendant les heures de ski (8 h–16 h) ; sinon il signale « redoux la nuit seulement ».</li>
 </ul>
 
 <h2>Niveaux de vigilance</h2>
@@ -156,7 +156,7 @@ footer a,main a{color:var(--snow)}
 <tr><td>⚪ Calme</td><td>Rien de notable à l'horizon.</td></tr>
 <tr><td>🟠 Neige en vue</td><td>Au moins 30 % de chances d'avoir 20 cm au sommet sur 3 jours, dans 2 à 6 jours. Ou plus d'1 chance sur 2 de dépasser 20 cm sur 7 jours.</td></tr>
 <tr><td>🔴 Gros épisode attendu</td><td>Au moins 50 % de chances d'avoir 20 cm au sommet dans les 72 h, ou un avis officiel JMA de fortes chutes de neige.</td></tr>
-<tr><td>❄️ Neige en cours</td><td>Au moins 2 cm attendus au sommet dans les 6 prochaines heures, ou au moins 2 cm mesurés au village en 6 h. La station du village ne voit pas la neige qui tombe en altitude, d'où la prévision.</td></tr>
+<tr><td>❄️ Neige en cours</td><td>Au moins 2 cm attendus au sommet dans les 6 prochaines heures, ou bien il neige au village d'après la station JMA : 2 cm mesurés en 6 h, ou au moins 0,5 mm d'eau en 3 h à 1,5 °C ou moins (la neige peut tomber sans encore tenir au capteur).</td></tr>
 </table></div>
 <p>« Powder day » : au moins 15 cm mesurés au village en 24 h. Le haut en reçoit souvent 1,5 à 2 fois plus.</p>
 
@@ -177,7 +177,8 @@ footer a,main a{color:var(--snow)}
 <tr><td>Épisodes de 10 cm ou plus manqués</td><td class="num">2</td><td class="num">1</td></tr>
 <tr><td>Fausses alertes</td><td class="num">11</td><td class="num">7</td></tr>
 </table></div>
-<p class="mute">À lire avec prudence. La correction d'altitude a été réglée sur ces deux mêmes hivers, ce qui flatte le résultat. Une vérification sur de nouvelles données est prévue en cours de saison. Les chiffres de la mi-pente et du sommet ne sont pas vérifiés.</p>
+<p class="mute">À lire avec prudence. La correction d'altitude a été réglée sur ces deux mêmes hivers, ce qui flatte le résultat. Les chiffres de la mi-pente et du sommet ne sont pas vérifiés.</p>
+<p>Depuis le 21/12/2026, un <b>tableau de scores</b> se met à jour chaque matin : il compare la prévision de chaque modèle, et de la médiane, à la neige mesurée au village, échéance par échéance. Les poids des modèles et les facteurs d'altitude seront réglés dessus quand il y aura assez d'épisodes. Premier épisode (19–21/12) : la médiane des modèles est tombée juste la veille, au village comme vers 1 400 m ; le JMA MSM était trop bas.</p>
 
 <h2>Limites à connaître</h2>
 <ul>
@@ -235,7 +236,7 @@ footer a,main a{color:var(--snow)}
 <tr><td>ICON</td><td>German weather service (DWD)</td><td class="num">≈ 13 km</td><td>7.5 days</td></tr>
 <tr><td>GFS</td><td>US weather service (NOAA)</td><td class="num">≈ 25 km</td><td>16 days</td></tr>
 </table></div>
-<p>On top of this come the <b>measurements from the JMA station in the village</b> (snow depth, temperature) and the <b>official JMA advisories</b> for Nozawa Onsen (heavy snow, avalanches).</p>
+<p>On top of this come the <b>measurements from the JMA station in the village</b> (snow depth, precipitation, temperature, hourly), the <b>ski resort's morning report</b> (overnight snow at 616, 660 and 1,407 m) and the <b>official JMA advisories</b> for Nozawa Onsen (heavy snow, avalanches).</p>
 <p class="mute">Grids and ranges as distributed by Open-Meteo. For comparison, Snow-forecast uses GFS, according to its own FAQ.</p>
 
 <h2>From forecast precipitation to centimetres of snow</h2>
@@ -295,7 +296,7 @@ footer a,main a{color:var(--snow)}
    <li>Rain is flagged when the freezing level is more than 250 m above the altitude: snow melts as it falls through the last 250 m or so.</li>
   </ul>
  </li>
- <li><b>Min and max temperature mid-mountain</b>: the lowest and highest air temperatures of the day (midnight to midnight) at 1,108 m. Above 0 °C, snow gets heavy, then crusts when it refreezes. A positive maximum can come from the night before: check the time-slot table to see when.</li>
+ <li><b>Min and max temperature mid-mountain</b>: the lowest and highest air temperatures of the day (midnight to midnight) at 1,108 m. Above 0 °C, snow gets heavy, then crusts when it refreezes. The summary only reports mild weather if the air goes above 0 °C during ski hours (8:00–16:00); otherwise it says "mild at night only".</li>
 </ul>
 
 <h2>Alert levels</h2>
@@ -304,7 +305,7 @@ footer a,main a{color:var(--snow)}
 <tr><td>⚪ Calm</td><td>Nothing notable on the horizon.</td></tr>
 <tr><td>🟠 Snow ahead</td><td>At least a 30% chance of 20 cm at the summit over 3 days, within 2 to 6 days. Or a better than even chance of more than 20 cm over 7 days.</td></tr>
 <tr><td>🔴 Big snowfall expected</td><td>At least a 50% chance of 20 cm at the summit within 72 h, or an official JMA heavy snow advisory.</td></tr>
-<tr><td>❄️ Snowing now</td><td>At least 2 cm expected at the summit in the next 6 hours, or at least 2 cm measured in the village in 6 h. The village station cannot see snow falling up high, hence the forecast.</td></tr>
+<tr><td>❄️ Snowing now</td><td>At least 2 cm expected at the summit in the next 6 hours, or it is snowing in the village according to the JMA station: 2 cm measured in 6 h, or at least 0.5 mm of water in 3 h at 1.5 °C or below (snow can fall before it settles on the sensor).</td></tr>
 </table></div>
 <p>"Powder day": at least 15 cm measured in the village in 24 h. The top often gets 1.5 to 2 times more.</p>
 
@@ -325,7 +326,8 @@ footer a,main a{color:var(--snow)}
 <tr><td>Snowfalls of 10 cm or more missed</td><td class="num">2</td><td class="num">1</td></tr>
 <tr><td>False alarms</td><td class="num">11</td><td class="num">7</td></tr>
 </table></div>
-<p class="mute">Read with care. The altitude correction was tuned on these same two winters, which flatters the result. A check on new data is planned during the season. The mid-mountain and summit figures are not verified.</p>
+<p class="mute">Read with care. The altitude correction was tuned on these same two winters, which flatters the result. The mid-mountain and summit figures are not verified.</p>
+<p>Since 21 Dec 2026, a <b>scoreboard</b> is updated every morning: it compares each model's forecast, and the median's, with the snow measured in the village, lead time by lead time. Model weights and altitude factors will be tuned on it once there are enough snowfalls. First snowfall (19–21 Dec): the median of the models was right the day before, in the village and around 1,400 m; JMA MSM was too low.</p>
 
 <h2>Limits to keep in mind</h2>
 <ul>
@@ -383,7 +385,7 @@ footer a,main a{color:var(--snow)}
 <tr><td>ICON</td><td>Servicio meteorológico alemán (DWD)</td><td class="num">≈ 13 km</td><td>7,5 días</td></tr>
 <tr><td>GFS</td><td>Servicio meteorológico de EE. UU. (NOAA)</td><td class="num">≈ 25 km</td><td>16 días</td></tr>
 </table></div>
-<p>Se añaden las <b>mediciones de la estación JMA del pueblo</b> (espesor de nieve, temperatura) y los <b>avisos oficiales de la JMA</b> para Nozawa Onsen (nevadas intensas, aludes).</p>
+<p>Se añaden las <b>mediciones de la estación JMA del pueblo</b> (espesor de nieve, precipitación, temperatura, cada hora), el <b>parte matinal de la estación de esquí</b> (nieve de la noche a 616, 660 y 1407 m) y los <b>avisos oficiales de la JMA</b> para Nozawa Onsen (nevadas intensas, aludes).</p>
 <p class="mute">Mallas y alcances tal como los distribuye Open-Meteo. Como referencia, Snow-forecast usa GFS, según sus propias preguntas frecuentes.</p>
 
 <h2>De la precipitación prevista a los centímetros de nieve</h2>
@@ -443,7 +445,7 @@ footer a,main a{color:var(--snow)}
    <li>Se indica lluvia cuando la isoterma supera la altitud en más de 250 m: la nieve se funde al caer en los últimos 250 m aproximadamente.</li>
   </ul>
  </li>
- <li><b>Temperaturas mínima y máxima a media montaña</b>: la temperatura del aire más baja y la más alta del día (de medianoche a medianoche) a 1108 m. Por encima de 0 °C, la nieve se vuelve pesada y luego forma costra al volver a helarse. Un máximo positivo puede venir de la noche anterior: mire la tabla por franjas para saber cuándo.</li>
+ <li><b>Temperaturas mínima y máxima a media montaña</b>: la temperatura del aire más baja y la más alta del día (de medianoche a medianoche) a 1108 m. Por encima de 0 °C, la nieve se vuelve pesada y luego forma costra al volver a helarse. El resumen solo habla de aire templado si supera 0 °C en horas de esquí (8–16 h); si no, indica «templado solo de noche».</li>
 </ul>
 
 <h2>Niveles de alerta</h2>
@@ -452,7 +454,7 @@ footer a,main a{color:var(--snow)}
 <tr><td>⚪ Calma</td><td>Nada destacable en el horizonte.</td></tr>
 <tr><td>🟠 Nieve a la vista</td><td>Al menos un 30 % de probabilidad de 20 cm en la cumbre en 3 días, dentro de 2 a 6 días. O más de 1 probabilidad entre 2 de superar 20 cm en 7 días.</td></tr>
 <tr><td>🔴 Gran nevada prevista</td><td>Al menos un 50 % de probabilidad de 20 cm en la cumbre en 72 h, o un aviso oficial de la JMA por nevadas intensas.</td></tr>
-<tr><td>❄️ Nevando ahora</td><td>Al menos 2 cm previstos en la cumbre en las 6 próximas horas, o al menos 2 cm medidos en el pueblo en 6 h. La estación del pueblo no ve la nieve que cae en altura, de ahí la previsión.</td></tr>
+<tr><td>❄️ Nevando ahora</td><td>Al menos 2 cm previstos en la cumbre en las 6 próximas horas, o bien nieva en el pueblo según la estación JMA: 2 cm medidos en 6 h, o al menos 0,5 mm de agua en 3 h a 1,5 °C o menos (la nieve puede caer antes de cuajar en el sensor).</td></tr>
 </table></div>
 <p>«Powder day»: al menos 15 cm medidos en el pueblo en 24 h. Arriba suele caer entre 1,5 y 2 veces más.</p>
 
@@ -473,7 +475,8 @@ footer a,main a{color:var(--snow)}
 <tr><td>Episodios de 10 cm o más no previstos</td><td class="num">2</td><td class="num">1</td></tr>
 <tr><td>Falsas alarmas</td><td class="num">11</td><td class="num">7</td></tr>
 </table></div>
-<p class="mute">Con prudencia. La corrección por altitud se ajustó con estos mismos dos inviernos, lo que favorece el resultado. Hay prevista una comprobación con datos nuevos durante la temporada. Las cifras de media montaña y de la cumbre no están verificadas.</p>
+<p class="mute">Con prudencia. La corrección por altitud se ajustó con estos mismos dos inviernos, lo que favorece el resultado. Las cifras de media montaña y de la cumbre no están verificadas.</p>
+<p>Desde el 21/12/2026, una <b>tabla de resultados</b> se actualiza cada mañana: compara la previsión de cada modelo, y de la mediana, con la nieve medida en el pueblo, plazo por plazo. Los pesos de los modelos y los factores de altitud se ajustarán con ella cuando haya suficientes episodios. Primer episodio (19–21/12): la mediana de los modelos acertó la víspera, en el pueblo y hacia 1400 m; el JMA MSM se quedó corto.</p>
 
 <h2>Límites que conviene conocer</h2>
 <ul>
