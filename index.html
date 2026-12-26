@@ -119,6 +119,7 @@ footer a{color:inherit}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nb=s=>esc(s).replace(/ ([:;!?%])/g,'\u00a0$1').replace(/(\d) (cm|mm|m|h|°C)(?![\wà-ÿ])/g,'$1\u00a0$2');
 const LANGS=['fr','en','es'];
 const pickLang=()=>{try{const l=localStorage.getItem('nz-lang');if(LANGS.includes(l))return l}catch(e){}
  for(const l of (navigator.languages||[navigator.language||'en'])){const b=String(l).slice(0,2).toLowerCase();if(LANGS.includes(b))return b}return 'en'};
@@ -241,12 +242,12 @@ function renderGrid(){
 function renderBrief(){
  const b=tr().brief||D.brief;
  if(!b){$('brief').innerHTML=`<h2>${T.brief}</h2><p class="mute">${T.noBrief}</p>`;return}
- let h=`<h2>${T.brief}</h2>`+(b.sections&&b.sections.length?b.sections.map(x=>`<p><b class="bt">${esc(x.titre)}</b><br>${(x.lignes||[]).map(esc).join(' ')}</p>`).join(''):'<p>'+(b.situation||[]).map(esc).join(' ')+'</p>');
+ let h=`<h2>${T.brief}</h2>`+(b.sections&&b.sections.length?b.sections.map(x=>`<p><b class="bt">${esc(x.titre)}</b><br>${(x.lignes||[]).map(nb).join(' ')}</p>`).join(''):'<p>'+(b.situation||[]).map(nb).join(' ')+'</p>');
  const when=iso=>{if(!iso)return '';const t=new Date(iso);if(isNaN(t))return '';const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',weekday:'short',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit',hourCycle:'h23'}).formatToParts(t).map(x=>[x.type,x.value]));
   const wd=T.days[{Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday]];const m=+p.minute;
   const tt=LG==='fr'?`${+p.hour} h${m?' '+p.minute:''}`:`${String(p.hour).padStart(2,'0')}:${p.minute}`;
   return fill(T.ref,{wd,d:p.day,m:T.months[+p.month-1],t:tt})};
- [['changes2','ref2'],['changes','ref']].forEach(([k,r])=>{if(b[k]&&b[k].length){const w=when(b[r+'_at']);h+=`<h2 style="margin:14px 0 0">${T.since}${esc(b[r+'_titre']||b[r]||T.yesterday)}</h2>`+(w?`<p class="mute" style="font-size:13px;margin:0 0 6px">${esc(w)}</p>`:'')+'<ul>'+b[k].map(c=>`<li>${esc(c)}</li>`).join('')+'</ul>'}});
+ [['changes2','ref2'],['changes','ref']].forEach(([k,r])=>{if(b[k]&&b[k].length){const w=when(b[r+'_at']);h+=`<h2 style="margin:14px 0 0">${T.since}${esc(b[r+'_titre']||b[r]||T.yesterday)}</h2>`+(w?`<p class="mute" style="font-size:13px;margin:0 0 6px">${esc(w)}</p>`:'')+'<ul>'+b[k].map(c=>`<li>${nb(c)}</li>`).join('')+'</ul>'}});
  const o=D.observe_village;
  if(o&&o.snow_depth!=null)h+=`<p class="mute" style="margin-top:12px">${esc(fill(T.measured,{time:o.time,depth:cm(o.snow_depth),fresh:cm(o.snow_24h),temp:o.temp!=null?`, ${String(o.temp).replace('.',dec(LG))} °C`:''}))}</p>`;
  const avis=tr().avis_jma||D.avis_jma;
