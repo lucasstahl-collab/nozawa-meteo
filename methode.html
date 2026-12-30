@@ -61,8 +61,9 @@ footer a,main a{color:var(--snow)}
 <ul>
  <li>Pour les 4 prochains jours, le chiffre de neige affiché est la <b>médiane de six prévisions</b> : cinq grands modèles météo et la valeur centrale d'un sixième, ECMWF, qui tourne 51 fois. Plus loin, on bascule progressivement vers <b>deux ensembles de scénarios réunis</b> (82 en tout), plus fiables à longue échéance.</li>
  <li>Il est converti en <b>centimètres de neige fraîche</b> pour trois altitudes, en tenant compte de la température et du fait qu'il tombe moins en bas.</li>
- <li>La <b>fourchette</b> et les <b>pourcentages</b> viennent des 51 versions du modèle ECMWF.</li>
+ <li>Les <b>pourcentages</b> viennent des 51 versions du modèle ECMWF. La <b>fourchette</b> aussi, élargie quand les modèles s'écartent davantage.</li>
  <li>Tout est recalculé <b>9 fois par jour</b>, juste après la sortie des nouvelles versions des modèles.</li>
+ <li>La page a deux affichages : <b>Simple</b> (neige, température, pluie, vent) et <b>Expert</b> (fourchettes, probabilités, isotherme, résumé des changements, 14 jours et tendances). Les chiffres sont les mêmes.</li>
  <li>C'est un outil amateur : utile pour voir venir un épisode, pas une garantie. Pour la sécurité en montagne, seuls les avis officiels comptent.</li>
 </ul>
 </div>
@@ -94,7 +95,7 @@ footer a,main a{color:var(--snow)}
 <p>Les modèles prévoient des <b>précipitations en millimètres d'eau</b>. Pour les transformer en neige à chaque altitude :</p>
 <ol style="padding-left:22px">
  <li><b>Pluie ou neige ?</b> On regarde la température de l'air à l'altitude visée, heure par heure. On utilise les niveaux d'altitude du modèle plutôt que sa température « au sol », car son relief est trop lissé.</li>
- <li><b>Combien de centimètres par millimètre ?</b> 1,3 cm par mm vers 0 °C. La neige froide est plus légère, donc on ajoute 0,2 cm par degré de gel, jusqu'à 2 cm par mm sous −3,5 °C. Ces valeurs sont tirées de la neige fraîche mesurée au village sur deux hivers.</li>
+ <li><b>Combien de centimètres par millimètre ?</b> 1,3 cm par mm vers 0 °C. La neige froide est plus légère, donc on ajoute 0,2 cm par degré de gel, jusqu'à 1,7 cm par mm sous −2 °C. Ces valeurs sont tirées de la neige fraîche mesurée au village sur deux hivers.</li>
  <li><b>Correction d'altitude.</b> Le village reçoit moins que ce qu'annonce la case du modèle : on garde 65 % des précipitations en bas (576 m), 100 % au sommet, et une transition régulière entre les deux. Ça fait environ 82 % à mi-pente.</li>
 </ol>
 <p>Le résultat est de la <b>neige fraîche avant tassement</b> : ce qui tombe, pas la hauteur au sol, qui se tasse.</p>
@@ -106,7 +107,7 @@ footer a,main a{color:var(--snow)}
  <li>les cinq modèles ECMWF, JMA GSM, JMA MSM, ICON et GFS ;</li>
  <li>la valeur centrale des 51 versions d'ECMWF ENS.</li>
 </ul>
-<p>Le chiffre affiché est la <b>médiane</b>, c'est-à-dire la valeur du milieu. Un modèle isolé qui s'emballe ne peut donc pas tirer le chiffre à lui seul. Chaque modèle ne compte que sur les jours qu'il couvre. Les cinq modèles comptent chacun pour un : rien ne prouve pour l'instant que l'un fasse mieux que les autres à Nozawa. Les poids seront réglés sur les mesures de l'hiver.</p>
+<p>Le chiffre affiché est la <b>médiane</b>, c'est-à-dire la valeur du milieu. Un modèle isolé qui s'emballe ne peut donc pas tirer le chiffre à lui seul. Chaque modèle ne compte que sur les jours qu'il couvre. Les cinq modèles comptent chacun pour un, même s'ils ne se valent pas. Au village, sur les deux derniers hivers, avec la même conversion, la neige prévue la veille par GFS faisait 137 % de la neige mesurée, JMA GSM 117 %, JMA MSM 97 %, ECMWF 88 % et ICON 38 %. La médiane limite l'effet de ces écarts. Les poids seront réglés sur les mesures de l'hiver.</p>
 <h3>Selon l'échéance</h3>
 <p>À courte échéance, comparer des modèles différents apporte beaucoup : chacun voit le relief et le moment des chutes à sa façon. Plus loin, un modèle seul ne vaut guère mieux qu'un tirage au sort, et des ensembles de dizaines de scénarios sont plus fiables. Le chiffre du jour passe donc progressivement de l'un à l'autre :</p>
 <div class="scroll"><table>
@@ -122,7 +123,7 @@ footer a,main a{color:var(--snow)}
 <ul>
  <li><b>Les jours vont de minuit à minuit</b> (heure du Japon), pas de 6 h à 6 h. Les créneaux : matin 6 h–12 h, après-midi 12 h–18 h, nuit 18 h–6 h le lendemain matin.</li>
  <li><b>Les cumuls s'additionnent.</b> Le cumul sur 72 h ou sur 7 jours est la somme des chiffres journaliers.</li>
- <li><b>Les créneaux se partagent le chiffre du jour.</b> Le matin, l'après-midi et la nuit reçoivent chacun une part, selon le moment où les modèles placent la neige en moyenne. La nuit déborde sur le lendemain matin, d'où de petits écarts.</li>
+ <li><b>Les créneaux se partagent le chiffre du jour.</b> Le matin, l'après-midi et la nuit reçoivent chacun une part, selon le moment où les modèles placent la neige en moyenne. La nuit va jusqu'à 6 h le lendemain, alors que le jour s'arrête à minuit : additionner les trois créneaux d'une journée ne donne donc pas son total, et l'écart peut être grand s'il neige beaucoup la nuit.</li>
  <li><b>Les « 72 h » partent de l'heure du calcul</b>, pas de minuit.</li>
  <li><b>Les semaines</b> sont des blocs de 7 jours qui partent d'aujourd'hui, pas des semaines du calendrier : la semaine 1 va d'aujourd'hui à J+6, la semaine 2 de J+7 à J+13, etc. Le total de la semaine 1 est la somme de ses jours.</li>
  <li><b>Exception : à partir de la semaine 2.</b> Leur total est la médiane des totaux de chaque scénario, pas la somme des jours. Loin à l'avance, les scénarios placent un même épisode à des dates différentes : jour par jour, la médiane l'étale et paraît modeste, alors que presque tous prévoient une semaine enneigée. Additionner les jours sous-estimerait nettement le total (le 18/12 : environ 90 cm au lieu de 111 pour la semaine 2).</li>
@@ -172,13 +173,13 @@ footer a,main a{color:var(--snow)}
 <p>Méthode : on reprend les prévisions faites la veille (médiane des modèles) et on les compare à la neige mesurée, sur deux hivers.</p>
 <div class="scroll"><table>
 <tr><th></th><th>2024/25</th><th>2025/26</th></tr>
-<tr><td>Neige fraîche de la saison, prévue / mesurée</td><td class="num">951 / 942 cm</td><td class="num">666 / 659 cm</td></tr>
-<tr><td>Erreur moyenne, jours de neige</td><td class="num">4,8 cm</td><td class="num">5,8 cm</td></tr>
-<tr><td>Erreur moyenne sur 3 jours</td><td class="num">6,8 cm</td><td class="num">7,4 cm</td></tr>
-<tr><td>Jours de 20 cm ou plus bien vus (15 cm ou plus prévus)</td><td class="num">17 sur 20</td><td class="num">11 sur 12</td></tr>
-<tr><td>Fausses alertes (10 cm ou plus prévus, moins de 5 mesurés)</td><td class="num">1</td><td class="num">5</td></tr>
+<tr><td>Neige fraîche de la saison, prévue / mesurée</td><td class="num">887 / 942 cm</td><td class="num">605 / 659 cm</td></tr>
+<tr><td>Erreur moyenne, jours de neige</td><td class="num">4,7 cm</td><td class="num">5,9 cm</td></tr>
+<tr><td>Erreur moyenne sur 3 jours</td><td class="num">6,5 cm</td><td class="num">8,2 cm</td></tr>
+<tr><td>Jours de 20 cm ou plus bien vus (15 cm ou plus prévus)</td><td class="num">16 sur 20</td><td class="num">10 sur 12</td></tr>
+<tr><td>Fausses alertes (10 cm ou plus prévus, moins de 5 mesurés)</td><td class="num">0</td><td class="num">3</td></tr>
 </table></div>
-<p class="mute">À lire avec prudence. La conversion a été réglée sur ces deux mêmes hivers, ce qui flatte le résultat. Réglée sur un seul hiver et testée sur l'autre, elle donne quand même 101 % et 96 % de la neige mesurée. En altitude, on n'a que quelques relevés de la station de ski, depuis décembre 2026.</p>
+<p class="mute">À lire avec prudence. La conversion a été réglée sur ces deux mêmes hivers, ce qui flatte le résultat. Le plafond de 1,7 cm est volontairement prudent, en attendant les mesures de janvier : la page annonce donc encore un peu moins de neige que ce qui est mesuré. En altitude, on n'a que quelques relevés de la station de ski, depuis décembre 2026.</p>
 <p><b>Correction du 31/12/2026.</b> Jusque-là, la conversion était réglée sur la hausse de la hauteur au sol, donc sur de la neige déjà tassée. Elle annonçait environ un tiers de neige fraîche en moins que ce que mesure la station. Les chiffres ont donc nettement monté ce jour-là, sans que la météo ait changé.</p>
 <p>Depuis le 21/12/2026, un <b>tableau de scores</b> se met à jour chaque matin : il compare la prévision de chaque modèle, et de la médiane, à la neige mesurée au village, échéance par échéance. Les poids des modèles et les facteurs d'altitude seront réglés dessus quand il y aura assez d'épisodes. Premier épisode (19–21/12) : la médiane des modèles est tombée juste la veille, au village comme vers 1 400 m ; le JMA MSM était trop bas.</p>
 
@@ -212,8 +213,9 @@ footer a,main a{color:var(--snow)}
 <ul>
  <li>For the next 4 days, the snow figure shown is the <b>median of six forecasts</b>: five major weather models, plus the central value of a sixth, ECMWF, which runs 51 times. Further out, it gradually switches to <b>two combined ensembles of scenarios</b> (82 in all), which are more reliable at long range.</li>
  <li>It is turned into <b>centimetres of fresh snow</b> for three altitudes, taking into account temperature and the fact that less falls lower down.</li>
- <li>The <b>range</b> and the <b>percentages</b> come from the 51 runs of the ECMWF model.</li>
+ <li>The <b>percentages</b> come from the 51 runs of the ECMWF model. So does the <b>range</b>, widened when the models differ more.</li>
  <li>Everything is recalculated <b>9 times a day</b>, right after new model versions come out.</li>
+ <li>The page has two views: <b>Simple</b> (snow, temperature, rain, wind) and <b>Expert</b> (ranges, probabilities, freezing level, summary of changes, 14 days and trends). The figures are the same.</li>
  <li>This is an amateur tool: useful to see a snowfall coming, not a guarantee. For mountain safety, only official advisories count.</li>
 </ul>
 </div>
@@ -245,7 +247,7 @@ footer a,main a{color:var(--snow)}
 <p>The models forecast <b>precipitation in millimetres of water</b>. To turn it into snow at each altitude:</p>
 <ol style="padding-left:22px">
  <li><b>Rain or snow?</b> We look at the air temperature at the target altitude, hour by hour. We use the model's altitude levels rather than its "ground" temperature, because its terrain is too smoothed.</li>
- <li><b>How many centimetres per millimetre?</b> 1.3 cm per mm around 0 °C. Cold snow is lighter, so we add 0.2 cm per degree of frost, up to 2 cm per mm below −3.5 °C. These values are taken from the fresh snow measured in the village over two winters.</li>
+ <li><b>How many centimetres per millimetre?</b> 1.3 cm per mm around 0 °C. Cold snow is lighter, so we add 0.2 cm per degree of frost, up to 1.7 cm per mm below −2 °C. These values are taken from the fresh snow measured in the village over two winters.</li>
  <li><b>Altitude correction.</b> The village gets less than the model's grid cell says: we keep 65% of the precipitation at the bottom (576 m), 100% at the summit, and a steady transition in between. That makes about 82% at mid-mountain.</li>
 </ol>
 <p>The result is <b>fresh snow before settling</b>: what falls, not the depth on the ground, which settles.</p>
@@ -257,7 +259,7 @@ footer a,main a{color:var(--snow)}
  <li>the five models ECMWF, JMA GSM, JMA MSM, ICON and GFS;</li>
  <li>the central value of the 51 runs of ECMWF ENS.</li>
 </ul>
-<p>The figure shown is the <b>median</b>, the middle value. A single model running wild cannot pull the figure on its own. Each model only counts on the days it covers. The five models count equally: so far nothing shows that one does better than the others at Nozawa. Weights will be tuned on this winter's measurements.</p>
+<p>The figure shown is the <b>median</b>, the middle value. A single model running wild cannot pull the figure on its own. Each model only counts on the days it covers. The five models count equally, although they are not equally good. In the village, over the last two winters and with the same conversion, the snow forecast the day before was 137% of the snow measured for GFS, 117% for JMA GSM, 97% for JMA MSM, 88% for ECMWF and 38% for ICON. The median limits the effect of these gaps. Weights will be tuned on this winter's measurements.</p>
 <h3>By lead time</h3>
 <p>At short range, comparing different models adds a lot: each sees the terrain and the timing of snowfall in its own way. Further out, a single model is little better than a coin toss, and ensembles of dozens of scenarios are more reliable. So the daily figure moves gradually from one to the other:</p>
 <div class="scroll"><table>
@@ -273,7 +275,7 @@ footer a,main a{color:var(--snow)}
 <ul>
  <li><b>Days run from midnight to midnight</b> (Japan time), not 6:00 to 6:00. Time slots: morning 6:00–12:00, afternoon 12:00–18:00, night 18:00 to 6:00 the next morning.</li>
  <li><b>Totals add up.</b> The 72 h or 7-day total is the sum of the daily figures.</li>
- <li><b>Time slots share the day's figure.</b> Morning, afternoon and night each get a share, according to when the models place the snow on average. The night runs into the next morning, hence small differences.</li>
+ <li><b>Time slots share the day's figure.</b> Morning, afternoon and night each get a share, according to when the models place the snow on average. The night runs until 6:00 the next morning, while the day stops at midnight: adding up a day's three slots therefore does not give its total, and the gap can be large when it snows a lot at night.</li>
  <li><b>"72 h" starts at the time of the run</b>, not at midnight.</li>
  <li><b>Weeks</b> are 7-day blocks starting today, not calendar weeks: week 1 runs from today to D+6, week 2 from D+7 to D+13, and so on. The week 1 total is the sum of its days.</li>
  <li><b>Exception: from week 2 on.</b> Their total is the median of each scenario's weekly total, not the sum of the days. Far ahead, the scenarios put the same snowfall on different dates: day by day, the median spreads it out and looks modest, even though nearly all of them forecast a snowy week. Adding up the days would clearly underestimate the total (on 18 Dec: about 90 cm instead of 111 for week 2).</li>
@@ -323,13 +325,13 @@ footer a,main a{color:var(--snow)}
 <p>Method: we take the forecasts made the day before (median of the models) and compare them with the snow measured, over two winters.</p>
 <div class="scroll"><table>
 <tr><th></th><th>2024/25</th><th>2025/26</th></tr>
-<tr><td>Fresh snow over the season, forecast / measured</td><td class="num">951 / 942 cm</td><td class="num">666 / 659 cm</td></tr>
-<tr><td>Average error, snowy days</td><td class="num">4.8 cm</td><td class="num">5.8 cm</td></tr>
-<tr><td>Average error over 3 days</td><td class="num">6.8 cm</td><td class="num">7.4 cm</td></tr>
-<tr><td>Days of 20 cm or more well forecast (15 cm or more forecast)</td><td class="num">17 of 20</td><td class="num">11 of 12</td></tr>
-<tr><td>False alarms (10 cm or more forecast, under 5 measured)</td><td class="num">1</td><td class="num">5</td></tr>
+<tr><td>Fresh snow over the season, forecast / measured</td><td class="num">887 / 942 cm</td><td class="num">605 / 659 cm</td></tr>
+<tr><td>Average error, snowy days</td><td class="num">4.7 cm</td><td class="num">5.9 cm</td></tr>
+<tr><td>Average error over 3 days</td><td class="num">6.5 cm</td><td class="num">8.2 cm</td></tr>
+<tr><td>Days of 20 cm or more well forecast (15 cm or more forecast)</td><td class="num">16 of 20</td><td class="num">10 of 12</td></tr>
+<tr><td>False alarms (10 cm or more forecast, under 5 measured)</td><td class="num">0</td><td class="num">3</td></tr>
 </table></div>
-<p class="mute">Read with care. The conversion was tuned on these same two winters, which flatters the result. Tuned on one winter and tested on the other, it still gives 101% and 96% of the snow measured. At altitude there are only a few ski resort readings, since December 2026.</p>
+<p class="mute">Read with care. The conversion was tuned on these same two winters, which flatters the result. The 1.7 cm cap is deliberately cautious, pending January's measurements: the page therefore still forecasts slightly less snow than is measured. At altitude there are only a few ski resort readings, since December 2026.</p>
 <p><b>Correction of 31 Dec 2026.</b> Until then, the conversion was tuned on the rise in snow depth, so on snow that had already settled. It forecast about a third less fresh snow than the station measures. The figures therefore jumped that day, although the weather had not changed.</p>
 <p>Since 21 Dec 2026, a <b>scoreboard</b> is updated every morning: it compares each model's forecast, and the median's, with the snow measured in the village, lead time by lead time. Model weights and altitude factors will be tuned on it once there are enough snowfalls. First snowfall (19–21 Dec): the median of the models was right the day before, in the village and around 1,400 m; JMA MSM was too low.</p>
 
@@ -363,8 +365,9 @@ footer a,main a{color:var(--snow)}
 <ul>
  <li>Para los 4 próximos días, la cifra de nieve que se muestra es la <b>mediana de seis previsiones</b>: cinco grandes modelos meteorológicos y el valor central de un sexto, ECMWF, que se calcula 51 veces. Más allá, se pasa poco a poco a <b>dos conjuntos de escenarios reunidos</b> (82 en total), más fiables a largo plazo.</li>
  <li>Se convierte en <b>centímetros de nieve nueva</b> para tres altitudes, teniendo en cuenta la temperatura y que abajo cae menos.</li>
- <li>El <b>rango</b> y los <b>porcentajes</b> salen de las 51 versiones del modelo ECMWF.</li>
+ <li>Los <b>porcentajes</b> vienen de las 51 versiones del modelo ECMWF. El <b>rango</b> también, ampliado cuando los modelos difieren más.</li>
  <li>Todo se recalcula <b>9 veces al día</b>, justo después de que salgan las nuevas versiones de los modelos.</li>
+ <li>La página tiene dos vistas: <b>Simple</b> (nieve, temperatura, lluvia, viento) y <b>Experto</b> (rangos, probabilidades, isoterma, resumen de los cambios, 14 días y tendencias). Las cifras son las mismas.</li>
  <li>Es una herramienta amateur: útil para ver venir un episodio, no una garantía. Para la seguridad en montaña, solo cuentan los avisos oficiales.</li>
 </ul>
 </div>
@@ -396,7 +399,7 @@ footer a,main a{color:var(--snow)}
 <p>Los modelos prevén <b>precipitación en milímetros de agua</b>. Para convertirla en nieve a cada altitud:</p>
 <ol style="padding-left:22px">
  <li><b>¿Lluvia o nieve?</b> Se mira la temperatura del aire a la altitud deseada, hora a hora. Se usan los niveles de altitud del modelo y no su temperatura «en el suelo», porque su relieve está demasiado suavizado.</li>
- <li><b>¿Cuántos centímetros por milímetro?</b> 1,3 cm por mm hacia 0 °C. La nieve fría es más ligera, así que se añaden 0,2 cm por grado bajo cero, hasta 2 cm por mm por debajo de −3,5 °C. Estos valores salen de la nieve nueva medida en el pueblo durante dos inviernos.</li>
+ <li><b>¿Cuántos centímetros por milímetro?</b> 1,3 cm por mm hacia 0 °C. La nieve fría es más ligera, así que se añaden 0,2 cm por grado bajo cero, hasta 1,7 cm por mm por debajo de −2 °C. Estos valores salen de la nieve nueva medida en el pueblo durante dos inviernos.</li>
  <li><b>Corrección por altitud.</b> El pueblo recibe menos de lo que anuncia la celda del modelo: se conserva el 65 % de la precipitación abajo (576 m), el 100 % en la cumbre, y una transición regular entre ambas. Eso da un 82 % aproximadamente a media montaña.</li>
 </ol>
 <p>El resultado es <b>nieve nueva antes de asentarse</b>: lo que cae, no el espesor en el suelo, que se compacta.</p>
@@ -408,7 +411,7 @@ footer a,main a{color:var(--snow)}
  <li>los cinco modelos ECMWF, JMA GSM, JMA MSM, ICON y GFS;</li>
  <li>el valor central de las 51 versiones de ECMWF ENS.</li>
 </ul>
-<p>La cifra que se muestra es la <b>mediana</b>, el valor del medio. Un modelo aislado que se dispara no puede arrastrar la cifra él solo. Cada modelo solo cuenta en los días que cubre. Los cinco modelos cuentan lo mismo: por ahora nada demuestra que uno acierte más que los otros en Nozawa. Los pesos se ajustarán con las mediciones de este invierno.</p>
+<p>La cifra que se muestra es la <b>mediana</b>, el valor del medio. Un modelo aislado que se dispara no puede arrastrar la cifra él solo. Cada modelo solo cuenta en los días que cubre. Los cinco modelos cuentan lo mismo, aunque no son igual de buenos. En el pueblo, en los dos últimos inviernos y con la misma conversión, la nieve prevista la víspera por GFS era el 137 % de la medida, la de JMA GSM el 117 %, la de JMA MSM el 97 %, la de ECMWF el 88 % y la de ICON el 38 %. La mediana limita el efecto de estas diferencias. Los pesos se ajustarán con las mediciones de este invierno.</p>
 <h3>Según el plazo</h3>
 <p>A corto plazo, comparar modelos distintos aporta mucho: cada uno ve el relieve y el momento de las nevadas a su manera. Más adelante, un modelo solo apenas vale más que el azar, y los conjuntos de decenas de escenarios son más fiables. Por eso la cifra del día pasa poco a poco de uno a otro:</p>
 <div class="scroll"><table>
@@ -424,7 +427,7 @@ footer a,main a{color:var(--snow)}
 <ul>
  <li><b>Los días van de medianoche a medianoche</b> (hora de Japón), no de 6 h a 6 h. Franjas: mañana 6–12 h, tarde 12–18 h, noche de 18 h a 6 h del día siguiente.</li>
  <li><b>Los acumulados se suman.</b> El acumulado de 72 h o de 7 días es la suma de las cifras diarias.</li>
- <li><b>Las franjas se reparten la cifra del día.</b> La mañana, la tarde y la noche reciben cada una una parte, según el momento en que los modelos sitúan la nieve de media. La noche se extiende a la mañana siguiente, de ahí pequeñas diferencias.</li>
+ <li><b>Las franjas se reparten la cifra del día.</b> La mañana, la tarde y la noche reciben cada una una parte, según el momento en que los modelos sitúan la nieve de media. La noche llega hasta las 6 h del día siguiente, mientras que el día termina a medianoche: sumar las tres franjas de un día no da su total, y la diferencia puede ser grande si nieva mucho por la noche.</li>
  <li><b>Las «72 h» empiezan a la hora del cálculo</b>, no a medianoche.</li>
  <li><b>Las semanas</b> son bloques de 7 días a partir de hoy, no semanas del calendario: la semana 1 va de hoy a D+6, la semana 2 de D+7 a D+13, etc. El total de la semana 1 es la suma de sus días.</li>
  <li><b>Excepción: a partir de la semana 2.</b> Su total es la mediana de los totales de cada escenario, no la suma de los días. Con tanta antelación, los escenarios sitúan un mismo episodio en fechas distintas: día a día, la mediana lo reparte y parece modesto, aunque casi todos prevén una semana con nieve. Sumar los días subestimaría claramente el total (el 18/12: unos 90 cm en lugar de 111 para la semana 2).</li>
@@ -474,13 +477,13 @@ footer a,main a{color:var(--snow)}
 <p>Método: se toman las previsiones hechas la víspera (mediana de los modelos) y se comparan con la nieve medida, durante dos inviernos.</p>
 <div class="scroll"><table>
 <tr><th></th><th>2024/25</th><th>2025/26</th></tr>
-<tr><td>Nieve nueva de la temporada, prevista / medida</td><td class="num">951 / 942 cm</td><td class="num">666 / 659 cm</td></tr>
-<tr><td>Error medio, días de nieve</td><td class="num">4,8 cm</td><td class="num">5,8 cm</td></tr>
-<tr><td>Error medio en 3 días</td><td class="num">6,8 cm</td><td class="num">7,4 cm</td></tr>
-<tr><td>Días de 20 cm o más bien previstos (15 cm o más previstos)</td><td class="num">17 de 20</td><td class="num">11 de 12</td></tr>
-<tr><td>Falsas alarmas (10 cm o más previstos, menos de 5 medidos)</td><td class="num">1</td><td class="num">5</td></tr>
+<tr><td>Nieve nueva de la temporada, prevista / medida</td><td class="num">887 / 942 cm</td><td class="num">605 / 659 cm</td></tr>
+<tr><td>Error medio, días de nieve</td><td class="num">4,7 cm</td><td class="num">5,9 cm</td></tr>
+<tr><td>Error medio en 3 días</td><td class="num">6,5 cm</td><td class="num">8,2 cm</td></tr>
+<tr><td>Días de 20 cm o más bien previstos (15 cm o más previstos)</td><td class="num">16 de 20</td><td class="num">10 de 12</td></tr>
+<tr><td>Falsas alarmas (10 cm o más previstos, menos de 5 medidos)</td><td class="num">0</td><td class="num">3</td></tr>
 </table></div>
-<p class="mute">Con prudencia. La conversión se ajustó con estos mismos dos inviernos, lo que favorece el resultado. Ajustada con un solo invierno y probada con el otro, da aun así el 101 % y el 96 % de la nieve medida. En altura solo hay algunos datos de la estación de esquí, desde diciembre de 2026.</p>
+<p class="mute">Con prudencia. La conversión se ajustó con estos mismos dos inviernos, lo que favorece el resultado. El tope de 1,7 cm es prudente a propósito, a la espera de las mediciones de enero: la página sigue anunciando algo menos de nieve de la que se mide. En altura solo hay algunos datos de la estación de esquí, desde diciembre de 2026.</p>
 <p><b>Corrección del 31/12/2026.</b> Hasta entonces, la conversión estaba ajustada con el aumento del espesor en el suelo, es decir, con nieve ya asentada. Anunciaba alrededor de un tercio menos de nieve nueva que la medida por la estación. Por eso las cifras subieron de golpe ese día, sin que cambiara el tiempo.</p>
 <p>Desde el 21/12/2026, una <b>tabla de resultados</b> se actualiza cada mañana: compara la previsión de cada modelo, y de la mediana, con la nieve medida en el pueblo, plazo por plazo. Los pesos de los modelos y los factores de altitud se ajustarán con ella cuando haya suficientes episodios. Primer episodio (19–21/12): la mediana de los modelos acertó la víspera, en el pueblo y hacia 1400 m; el JMA MSM se quedó corto.</p>
 
