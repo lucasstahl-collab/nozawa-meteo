@@ -21,6 +21,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-
 h2{font:600 22px/1.15 Barlow,sans-serif;margin:0 0 10px}
 .num{font-family:"Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
 .mute{color:var(--mute)}
+body.simple .xp,body:not(.simple) .sp{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -28,7 +29,7 @@ h2{font:600 22px/1.15 Barlow,sans-serif;margin:0 0 10px}
 
 <style>
 .top{background:linear-gradient(180deg,#0d2740 0%,#12395c 100%);color:#eaf4ff;padding:22px 0 18px}
-.top h1{font:700 34px/1.05 Barlow,sans-serif;margin:0}
+.top h1{font:700 clamp(26px,7.6vw,34px)/1.05 Barlow,sans-serif;margin:0}
 .top .sub{color:#a9c6e2;font-size:15px;margin-top:4px}
 .lvl{display:inline-flex;gap:6px;align-items:center;margin-top:12px;padding:5px 12px;border-radius:999px;background:#ffffff1f;font-weight:600;font-size:15px}
 .head{font-size:18px;font-weight:600;margin-top:10px}
@@ -36,21 +37,31 @@ h2{font:600 22px/1.15 Barlow,sans-serif;margin:0 0 10px}
 .tabs button{font:600 16px Barlow,sans-serif;border:1px solid #ffffff40;background:transparent;color:#eaf4ff;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
 .tabs button[aria-pressed=true]{background:#eaf4ff;color:#0d2740;border-color:#eaf4ff}
 .tabs button:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
-.fig{background:#ffffff14;border-radius:12px;padding:10px 12px}
-.fig b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif;color:#fff}
-.fig span{font-size:13px;color:#a9c6e2}
+.figs{margin-top:18px}
+.figs h2{font-size:17px;margin:0 0 4px;color:#eaf4ff}
+.fig{display:grid;grid-template-columns:122px minmax(0,1fr) 96px;gap:2px 10px;align-items:center;padding:10px 0;border-top:1px solid #ffffff26}
+.fig .per{line-height:1.2}
+.fig .per b{display:block;font-size:20px;font-weight:700;color:#fff}
+.fig .per span{font-size:13px;color:#a9c6e2}
+.fig .fb{height:14px;border-radius:7px;background:#ffffff1f;overflow:hidden}
+.fig .fb i{display:block;height:100%;border-radius:7px;background:#7cc4ff}
+.fig .q{font:700 34px/1 "Barlow Condensed",sans-serif;color:#fff;text-align:right;white-space:nowrap}
+.fig .q small{font-size:17px;font-weight:600}
+.fig .more{grid-column:2/4;font-size:13px;color:#a9c6e2}
 .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.langs{display:flex;gap:4px}
-.langs button{font:600 13px Barlow,sans-serif;border:1px solid #ffffff40;background:transparent;color:#eaf4ff;border-radius:8px;min-width:40px;min-height:36px;cursor:pointer}
-.langs button[aria-pressed=true]{background:#eaf4ff;color:#0d2740;border-color:#eaf4ff}
-.langs button:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.langs,.mode{display:flex;gap:4px;flex-shrink:0}
+.mode{margin-top:12px}
+.mode button{font-size:15px!important;padding:0 14px;min-height:40px!important}
+.langs button,.mode button{font:600 13px Barlow,sans-serif;border:1px solid #ffffff40;background:transparent;color:#eaf4ff;border-radius:8px;min-width:40px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed=true],.mode button[aria-pressed=true]{background:#eaf4ff;color:#0d2740;border-color:#eaf4ff}
+.langs button:focus-visible,.mode button:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
 </style>
 <header class="top">
  <div class="wrap">
   <div class="toprow"><h1>Nozawa Onsen</h1><div class="langs" id="langs" role="group" aria-label="Langue / Language / Idioma"></div></div>
   <div class="sub" id="upd">…</div>
-  <div class="lvl" id="lvl" hidden></div>
+  <div class="mode" id="mode" role="group"></div>
+  <div class="lvl xp" id="lvl" hidden></div>
   <div class="head" id="headline"></div>
   <div class="tabs" role="group" aria-label="Altitude" id="tabs"></div>
   <div class="figs" id="figs"></div>
@@ -66,7 +77,7 @@ table.g{border-collapse:collapse;font-size:15px;min-width:100%}
 .g thead tr:nth-child(2) th{font-weight:500;font-size:13px;color:var(--mute)}
 .g td.d0,.g th.d0{border-left:2px solid var(--line)}
 .g tr.sn td{font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--snow);padding:8px 4px}
-.g tr.sn td:first-child{font:600 13px Barlow,sans-serif;color:var(--mute)}
+.g tr.sn td:first-child{padding-left:12px;font:600 13px Barlow,sans-serif;color:var(--mute)}
 .g .z{color:var(--mute);font-weight:500}
 .g tr.rg td{font-size:12px;color:var(--mute)}
 .g tr.rn td{color:var(--rain);font-weight:600}
@@ -77,8 +88,9 @@ table.g{border-collapse:collapse;font-size:15px;min-width:100%}
 </style>
 <main class="wrap">
  <section>
+  <h2 class="sp" style="margin:22px 0 -6px" data-t="s3"></h2>
   <div class="grid" id="gridbox"><table class="g" id="grid"></table></div>
-  <p class="note"><span data-t="note"></span> <a href="methode.html" id="how"></a></p>
+  <p class="note"><span class="xp" data-t="note"></span><span class="sp" data-t="snote"></span> <a href="methode.html" id="how"></a></p>
  </section>
 
 <style>
@@ -101,8 +113,21 @@ table.g{border-collapse:collapse;font-size:15px;min-width:100%}
 .wkh .v{font:700 19px "Barlow Condensed",sans-serif;text-align:right;color:var(--snow)}
 .wkh .iso{grid-column:1/3;font-size:12px;color:var(--mute)}
 .wk{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:8px;align-items:center;margin-top:6px;font-size:14px}
+.sday{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.sday:first-child{border-top:0}
+.sday b::first-letter{text-transform:uppercase}
+.sday b{display:block;font-weight:600;line-height:1.25}
+.sday .d{font-size:14px;color:var(--mute)}
+.sday .r{color:var(--rain);font-weight:600}
+.sday .v{font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--snow);white-space:nowrap}
+.sday .v.z{color:var(--mute);font:500 15px Barlow,sans-serif}
+.trend{border-top:1px solid var(--line);margin:4px 0 0;padding-top:12px}
 </style>
- <section class="two">
+ <section class="two sp">
+  <div class="card"><h2 data-t="s7"></h2><div id="sdays"></div></div>
+  <div class="card" id="now"></div>
+ </section>
+ <section class="two xp">
   <div class="card brief" id="brief"><h2 data-t="brief"></h2><p class="mute">…</p></div>
   <div class="card"><h2 id="dtitle"></h2><p class="mute" style="font-size:13px;margin:-4px 0 10px" data-t="dayDef"></p><div class="days" id="days"></div>
    <h2 style="margin-top:18px" id="weeksT"></h2><p class="mute" style="font-size:13px;margin:-4px 0 8px" data-t="weeksNote"></p><div id="weeks"></div></div>
@@ -125,7 +150,9 @@ const pickLang=()=>{try{const l=localStorage.getItem('nz-lang');if(LANGS.include
  for(const l of (navigator.languages||[navigator.language||'en'])){const b=String(l).slice(0,2).toLowerCase();if(LANGS.includes(b))return b}return 'en'};
 let LG=pickLang();
 const TX={
- fr:{loc:'fr-FR',days:['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],months:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],
+ fr:{loc:'fr-FR',mode:{simple:'Simple',expert:'Expert'},modeLab:'Niveau de détail',figsT:'Neige fraîche attendue',p24:'24 h',p24s:"aujourd'hui",p72:'72 h',p72s:"jusqu'au {t}",p7:'7 jours',p7s:"jusqu'au {t}",chance:'{p} de chances de dépasser 20 cm',hm:h=>h+'\u00a0h',
+  s3:'Les 3 prochains jours',s7:'Les 7 prochains jours',snote:"Centimètres de neige fraîche attendus. Plus la date est lointaine, moins la prévision est sûre.",temp:'T° min / max',inDay:'en journée',noSnow:'pas de neige',rainAt:{'matin':'pluie le matin','après-midi':"pluie l'après-midi",'nuit':'pluie la nuit'},rainDay:'pluie par moments',rainMaybe:'pluie possible',trend:'Semaine suivante ({w}) : environ {q} cm au total. Simple tendance, à confirmer.',nowT:'En ce moment au village',nowDepth:'{d} cm de neige au sol',nowFresh:'{f} cm tombés en 24 h',nowSrc:'Station météo du village, {time}.',sfoot:"Prévisions calculées automatiquement à partir de plusieurs modèles météo. Pour la sécurité en montagne, suivez les consignes de la station et les avis officiels de la JMA.",
+  days:['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],months:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],
   slots:{'matin':'Matin','après-midi':'Après-midi','nuit':'Nuit'},alts:{Sommet:'Sommet','Mi-pente':'Mi-pente',Village:'Village'},
   loading:'Chargement des prévisions…',slow:'Les données mettent du temps à arriver…',unavailable:'Données indisponibles',
   note:"Neige fraîche avant tassement : médiane des modèles ; fourchette : 8 chances sur 10 d'être dedans. Vent : direction d'où il vient.",how:"Comment c'est calculé",
@@ -139,7 +166,9 @@ const TX={
   foot:"Neige fraîche avant tassement ; jusqu'à J+3, médiane des modèles (ECMWF, JMA GSM, JMA MSM, ICON, GFS et médiane d'ECMWF ENS, chacun pour un), puis passage progressif aux ensembles réunis ECMWF ENS + GFS ENS (82 simulations) à partir de J+7 ; probabilités : ECMWF ENS ; vent et nuages : médiane des modèles. Sommet 1 650 m, mi-pente 1 108 m, village 576 m. Calcul : Raspberry Pi, à partir d'Open-Meteo (ECMWF, JMA, DWD ICON, NOAA GFS) et de la station JMA du village.",
   method:'Méthode',runs:'Versions des modèles : ',run:'run',avail:'disponible',japan:'(Japon)',missing:'Données manquantes : ',resort:'Station de ski',windFrom:'vent de',
   wx:{clair:'clair',nuageux:'nuageux',couvert:'couvert',neige:'neige','neige forte':'neige forte',pluie:'pluie','pluie forte':'pluie forte','pluie et neige':'pluie et neige'}},
- en:{loc:'en-GB',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+ en:{loc:'en-GB',mode:{simple:'Simple',expert:'Expert'},modeLab:'Level of detail',figsT:'Fresh snow expected',p24:'24 h',p24s:'today',p72:'72 h',p72s:'until {t}',p7:'7 days',p7s:'until {t}',chance:'{p} chance of more than 20 cm',hm:h=>String(h).padStart(2,'0')+':00',
+  s3:'The next 3 days',s7:'The next 7 days',snote:'Centimetres of fresh snow expected. The further ahead, the less certain the forecast.',temp:'Min / max °C',inDay:'in the daytime',noSnow:'no snow',rainAt:{'matin':'rain in the morning','après-midi':'rain in the afternoon','nuit':'rain at night'},rainDay:'rain at times',rainMaybe:'rain possible',trend:'Following week ({w}): about {q} cm in total. Only a trend, to be confirmed.',nowT:'In the village right now',nowDepth:'{d} cm of snow on the ground',nowFresh:'{f} cm fell in 24 h',nowSrc:'Village weather station, {time}.',sfoot:'Forecast computed automatically from several weather models. For safety on the mountain, follow the ski resort and the official JMA advisories.',
+  days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
   slots:{'matin':'Morning','après-midi':'Afternoon','nuit':'Night'},alts:{Sommet:'Summit','Mi-pente':'Mid-mountain',Village:'Village'},
   loading:'Loading the forecast…',slow:'The data is taking a while…',unavailable:'Data unavailable',
   note:'Fresh snow before settling: median of the models; range: 8 chances out of 10 of being inside. Wind: direction it comes from.',how:"How it's calculated",
@@ -153,7 +182,9 @@ const TX={
   foot:'Fresh snow before settling; up to D+3, median of the models (ECMWF, JMA GSM, JMA MSM, ICON, GFS and the ECMWF ENS median, one vote each), then a gradual switch to the combined ECMWF ENS + GFS ENS ensembles (82 runs) from D+7; probabilities: ECMWF ENS; wind and clouds: median of the models. Summit 1,650 m, mid-mountain 1,108 m, village 576 m. Computed on a Raspberry Pi from Open-Meteo (ECMWF, JMA, DWD ICON, NOAA GFS) and the JMA village station.',
   method:'Method',runs:'Model versions: ',run:'run',avail:'available',japan:'(Japan)',missing:'Missing data: ',resort:'Ski resort',windFrom:'wind from',
   wx:{clair:'clear',nuageux:'partly cloudy',couvert:'overcast',neige:'snow','neige forte':'heavy snow',pluie:'rain','pluie forte':'heavy rain','pluie et neige':'rain and snow'}},
- es:{loc:'es-ES',days:['dom.','lun.','mar.','mié.','jue.','vie.','sáb.'],months:['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sept.','oct.','nov.','dic.'],
+ es:{loc:'es-ES',mode:{simple:'Simple',expert:'Experto'},modeLab:'Nivel de detalle',figsT:'Nieve nueva prevista',p24:'24 h',p24s:'hoy',p72:'72 h',p72s:'hasta el {t}',p7:'7 días',p7s:'hasta el {t}',chance:'{p} de probabilidad de superar 20 cm',hm:h=>h+'\u00a0h',
+  s3:'Los próximos 3 días',s7:'Los próximos 7 días',snote:'Centímetros de nieve nueva previstos. Cuanto más lejana es la fecha, menos segura es la previsión.',temp:'Mín / máx °C',inDay:'durante el día',noSnow:'sin nieve',rainAt:{'matin':'lluvia por la mañana','après-midi':'lluvia por la tarde','nuit':'lluvia por la noche'},rainDay:'lluvia a ratos',rainMaybe:'posible lluvia',trend:'Semana siguiente ({w}): unos {q} cm en total. Solo una tendencia, por confirmar.',nowT:'Ahora mismo en el pueblo',nowDepth:'{d} cm de nieve en el suelo',nowFresh:'{f} cm caídos en 24 h',nowSrc:'Estación meteorológica del pueblo, {time}.',sfoot:'Previsión calculada automáticamente a partir de varios modelos meteorológicos. Por seguridad en la montaña, siga las indicaciones de la estación y los avisos oficiales de la JMA.',
+  days:['dom.','lun.','mar.','mié.','jue.','vie.','sáb.'],months:['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sept.','oct.','nov.','dic.'],
   slots:{'matin':'Mañana','après-midi':'Tarde','nuit':'Noche'},alts:{Sommet:'Cumbre','Mi-pente':'Media montaña',Village:'Pueblo'},
   loading:'Cargando la previsión…',slow:'Los datos tardan en llegar…',unavailable:'Datos no disponibles',
   note:'Nieve nueva antes de asentarse: mediana de los modelos; rango: 8 de cada 10 probabilidades de quedar dentro. Viento: dirección de la que viene.',how:'Cómo se calcula',
@@ -179,6 +210,12 @@ const ALTS=['Sommet','Mi-pente','Village'];
 let D=null,alt='Sommet';
 try{alt=localStorage.getItem('nz-alt')||'Sommet'}catch(e){}
 if(!ALTS.includes(alt))alt='Sommet';
+let mode='simple';
+try{if(localStorage.getItem('nz-mode')==='expert')mode='expert'}catch(e){}
+const S0=()=>mode==='simple';
+const mdOf=iso=>{const [,m,d]=iso.split('-').map(Number);return {d,m:T.months[m-1]}};
+const spanOf=(a,b)=>{if(!a||!b)return '';const A=mdOf(a),B=mdOf(b);return A.m===B.m?`${A.d}–${B.d} ${B.m}`:`${A.d} ${A.m} – ${B.d} ${B.m}`};
+const unsureAt=d=>!!(d.isotherme_m&&(d.incertain_altitudes?d.incertain_altitudes.includes(alt):d.isotherme_incertain));
 const tr=()=>LG==='fr'?{}:((D&&D.i18n&&D.i18n[LG])||{});
 
 function icon(w,c){
@@ -208,18 +245,29 @@ function renderStatic(){
  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T[el.dataset.t]});
  $('how').textContent=T.how;
  $('langs').innerHTML=LANGS.map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===LG}" lang="${l}">${l.toUpperCase()}</button>`).join('');
+ document.body.classList.toggle('simple',S0());
+ $('mode').setAttribute('aria-label',T.modeLab);
+ $('mode').innerHTML=['simple','expert'].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===mode}">${T.mode[m]}</button>`).join('');
 }
 function renderTabs(){
  $('tabs').innerHTML=ALTS.map(n=>{const a=(D.altitudes||[]).find(x=>x.nom===n);return `<button type="button" data-a="${n}" aria-pressed="${n===alt}">${T.alts[n]}${a?' · '+a.altitude_m.toLocaleString(T.loc)+' m':''}</button>`}).join('');
 }
 function renderFigs(){
  const a=(D.altitudes||[]).find(x=>x.nom===alt)||{};
- const pc=v=>LG==='en'?`${Math.round(v)}%`:`${Math.round(v)} %`;
- const f=(lab,q,extra)=>`<div class="fig"><b class="num">${q?cm(q[1]):'–'}<small style="font-size:18px"> cm</small></b><span>${lab}${q?` · ${cm(q[0])}–${cm(q[2])}`:''}${extra||''}</span></div>`;
- $('figs').innerHTML=f(T.today,a.neige_24h_cm)+f(T.h72,a.neige_72h_cm,a.proba_72h_20cm!=null?`<br>${pc(a.proba_72h_20cm)} ≥ 20 cm`:'')+f(T.d7,a.neige_7j_cm,a.proba_7j_20cm!=null?`<br>${pc(a.proba_7j_20cm)} ≥ 20 cm`:'');
+ const pc=v=>LG==='en'?`${Math.round(v)}%`:`${Math.round(v)}\u00a0%`;
+ const rows=[[T.p24,T.p24s,a.neige_24h_cm]];
+ const end=new Date(new Date(D.genere_le).getTime()+72*3600e3);
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(end).map(x=>[x.type,x.value]));
+ rows.push([T.p72,fill(T.p72s,{t:`${dayLabel(`${p.year}-${p.month}-${p.day}`)}, ${T.hm(+p.hour)}`}),a.neige_72h_cm,a.proba_72h_20cm]);
+ const d7=(D.jours||[])[6];
+ rows.push([T.p7,d7?fill(T.p7s,{t:dayLabel(d7.date)}):'',a.neige_7j_cm,a.proba_7j_20cm]);
+ const mx=Math.max(10,...rows.map(r=>r[2]?r[2][1]:0));
+ $('figs').innerHTML=`<h2>${T.figsT} · ${T.alts[alt]}</h2>`+rows.map(([l,sub,q,pr])=>`<div class="fig"><div class="per"><b>${l}</b><span>${sub}</span></div><div class="fb" aria-hidden="true"><i style="width:${q?Math.min(100,q[1]/mx*100):0}%"></i></div><div class="q">${q?cm(q[1]):'–'}<small> cm</small></div>`+
+  (q&&!S0()?`<div class="more">${T.range} ${cm(q[0])}–${cm(q[2])} cm${pr!=null?` · ${fill(T.chance,{p:pc(pr)})}`:''}</div>`:'')+'</div>').join('');
 }
 function renderGrid(){
- const S=(D.creneaux||[]).filter(s=>s.valeurs&&s.valeurs[alt]);
+ let S=(D.creneaux||[]).filter(s=>s.valeurs&&s.valeurs[alt]);
+ if(S0()){const ds=[...new Set(S.map(s=>s.jour))].slice(0,3);S=S.filter(s=>ds.includes(s.jour))}
  if(!S.length){$('grid').innerHTML=`<tbody><tr><td style="padding:16px;white-space:normal;position:static;font-size:15px">${T.gridSoon}</td></tr></tbody>`;return}
  const groups=[];S.forEach(s=>{const g=groups[groups.length-1];if(g&&g.jour===s.jour)g.n++;else groups.push({jour:s.jour,n:1})});
  const first=new Set();let k=0;groups.forEach(g=>{first.add(k);k+=g.n});
@@ -230,8 +278,13 @@ function renderGrid(){
  h+='<tr><th></th>'+S.map((s,i)=>`<th${cls(i)}>${T.slots[s.creneau]||esc(s.creneau)}<br><span class="mute" style="font-size:11px;font-weight:400">${T.slotH[s.creneau]||''}</span></th>`).join('')+'</tr></thead><tbody>';
  h+=row('',v=>icon(v.temps));
  h+=row(R.snow,v=>{const x=v.neige_cm&&v.neige_cm[1];return x==null?'–':x<0.5?'<span class="z">–</span>':cm(x)},'sn');
- h+=row(R.range,v=>v.neige_cm&&v.neige_cm[2]>=1?`${cm(v.neige_cm[0])}–${cm(v.neige_cm[2])}`:'','rg');
- h+=row(R.rain,v=>v.pluie_mm>=0.5?(Math.round(v.pluie_mm*10)/10).toString().replace('.',D1):'','rn');
+ if(!S0())h+=row(R.range,v=>v.neige_cm&&v.neige_cm[2]>=1?`${cm(v.neige_cm[0])}–${cm(v.neige_cm[2])}`:'','rg');
+ if(!S0()||S.some(s=>s.valeurs[alt].pluie_mm>=0.5))h+=row(R.rain,v=>v.pluie_mm>=0.5?(Math.round(v.pluie_mm*10)/10).toString().replace('.',D1):'','rn');
+ const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
+ if(S0()){
+  h+=row(T.temp,v=>v.t_max_c==null?'–':`<span class="num">${sg(v.t_min_c)} / <span class="${v.t_max_c>0?'warm':''}">${sg(v.t_max_c)}</span></span>`);
+  h+=row(R.wind,v=>arrow(v.vent_dir_deg,v.vent_kmh));
+  $('grid').innerHTML=h+'</tbody>';return}
  h+=row(R.tmax,v=>v.t_max_c==null?'–':`<span class="num${v.t_max_c>0?' warm':''}">${v.t_max_c>0?'+':''}${v.t_max_c}</span>`);
  h+=row(R.tmin,v=>v.t_min_c==null?'–':`<span class="num">${v.t_min_c>0?'+':''}${v.t_min_c}</span>`);
  h+=row(R.iso,v=>`<span class="num">${m50(v.isotherme_m)}</span>`);
@@ -258,16 +311,13 @@ function renderDays(){
  const days=(D.jours||[]).filter(d=>d.valeurs&&d.valeurs[alt]);
  const mx=Math.max(10,...days.map(d=>d.valeurs[alt].neige_cm[2]||0));
  $('dtitle').textContent=fill(T.d14,{alt:T.alts[alt]});
- const md=iso=>{const [,m,d]=iso.split('-').map(Number);return {d,m:T.months[m-1]}};
- const span=(a,b)=>{if(!a||!b)return '';const A=md(a),B=md(b);return A.m===B.m?`${A.d}–${B.d} ${B.m}`:`${A.d} ${A.m} – ${B.d} ${B.m}`};
- const unsureAt=d=>!!(d.isotherme_m&&(d.incertain_altitudes?d.incertain_altitudes.includes(alt):d.isotherme_incertain));
  const dayRow=d=>{const q=d.valeurs[alt].neige_cm;const iso=d.isotherme_m;const t=d.tmax_mi_pente_c,tn=d.tmin_mi_pente_c;
   const dg=v=>(v>0?'+':'')+v;
   return `<div class="day"><span>${near(d.date)}</span><div class="bar" aria-hidden="true"><u style="left:${q[0]/mx*100}%;width:${Math.max(0,(q[2]-q[0])/mx*100)}%"></u><i style="width:${q[1]/mx*100}%"></i></div><span class="v">${cm(q[1])} cm</span>`+
    `<div class="iso">${T.range} ${cm(q[0])}–${cm(q[2])} cm${iso?` · ${T.iso} ${m50(iso[0])}–${m50(iso[1])} m${unsureAt(d)?` <span title="${T.unsure}" aria-label="${T.unsure}">⚠️</span>`:''}`:''}${t!=null?` · <span class="${t>0?'warm':''}">${tn!=null&&tn!==t?fill(T.tRange,{a:dg(tn),b:dg(t)}):dg(t)} °C ${T.atMid}</span>`:''}</div></div>`};
  const W=D.semaines||[];
  const wval=w=>w?((w.valeurs&&w.valeurs[alt])||(alt==='Sommet'?w.sommet_cm:null)):null;
- const head=(n,from,to,q,note)=>`<div class="wkh"><span><b>${T.week} ${n}</b><span class="mute" style="margin-left:6px">(${span(from,to)})</span></span><span class="v">${q?cm(q[1])+' cm':'–'}</span>`+
+ const head=(n,from,to,q,note)=>`<div class="wkh"><span><b>${T.week} ${n}</b><span class="mute" style="margin-left:6px">(${spanOf(from,to)})</span></span><span class="v">${q?cm(q[1])+' cm':'–'}</span>`+
    `<div class="iso">${q?`${T.range} ${cm(q[0])}–${cm(q[2])} cm · `:''}${note}</div></div>`;
  const A=(D.altitudes||[]).find(x=>x.nom===alt)||{};
  const w1=days.slice(0,7),w2=days.slice(7,14),wk2=W.find(w=>/2$/.test(w.periode));
@@ -279,7 +329,31 @@ function renderDays(){
  const L3=W.filter(w=>!/2$/.test(w.periode)&&wval(w));
  $('weeksT').textContent=fill(T.weeksT,{alt:T.alts[alt]});
  const wm=Math.max(10,...L3.map(w=>wval(w)[2]||0));
- $('weeks').innerHTML=L3.map(w=>{const q=wval(w);return `<div class="wk"><span>${esc(String(w.periode).replace(/^Semaine/,T.week))}${w.debut?`<br><span class="mute" style="font-size:12px">(${span(w.debut,w.fin)})</span>`:''}</span><div class="bar"><u style="left:${q[0]/wm*100}%;width:${(q[2]-q[0])/wm*100}%"></u><i style="width:${q[1]/wm*100}%"></i></div><span class="v num" style="text-align:right;color:var(--snow);font-weight:700">${cm(q[1])} cm</span></div>`}).join('')||`<p class="mute">${T.noTrend}</p>`;
+ $('weeks').innerHTML=L3.map(w=>{const q=wval(w);return `<div class="wk"><span>${esc(String(w.periode).replace(/^Semaine/,T.week))}${w.debut?`<br><span class="mute" style="font-size:12px">(${spanOf(w.debut,w.fin)})</span>`:''}</span><div class="bar"><u style="left:${q[0]/wm*100}%;width:${(q[2]-q[0])/wm*100}%"></u><i style="width:${q[1]/wm*100}%"></i></div><span class="v num" style="text-align:right;color:var(--snow);font-weight:700">${cm(q[1])} cm</span></div>`}).join('')||`<p class="mute">${T.noTrend}</p>`;
+}
+function renderSimple(){
+ const slots=(D.creneaux||[]).filter(c=>c.valeurs&&c.valeurs[alt]);
+ const days=(D.jours||[]).filter(d=>d.valeurs&&d.valeurs[alt]).slice(0,7);
+ const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
+ let h=days.map(d=>{const q=d.valeurs[alt].neige_cm[1];const c=slots.filter(x=>x.jour===d.date);
+  const day=c.filter(x=>x.creneau!=='nuit').map(x=>x.valeurs[alt]);
+  const wet=c.filter(x=>x.valeurs[alt].pluie_mm>=0.5).map(x=>x.creneau);
+  const rain=wet.length>1?T.rainDay:wet.length?T.rainAt[wet[0]]:unsureAt(d)?T.rainMaybe:'';
+  const dayRain=wet.some(x=>x!=='nuit');
+  const w=q>=1?(dayRain?'pluie et neige':q>=10?'neige forte':'neige'):wet.length?'pluie':((day[1]||day[0]||{}).temps||'couvert').replace(/^neige.*/,'couvert');
+  const lo=day.map(v=>v.t_min_c).filter(v=>v!=null),hi=day.map(v=>v.t_max_c).filter(v=>v!=null);
+  const a=Math.min(...lo),b=Math.max(...hi);
+  const t=lo.length&&hi.length?(a===b?sg(a):fill(T.tRange,{a:sg(a),b:sg(b)}))+' °C '+T.inDay:'';
+  return `<div class="sday">${icon(w)}<div><b>${near(d.date)}</b><span class="d">${t}${rain?`${t?'<br>':''}<span class="r">${rain}</span>`:''}</span></div>`+
+   (q>=0.5?`<span class="v">${cm(q)} cm</span>`:`<span class="v z">${T.noSnow}</span>`)+'</div>'}).join('');
+ const w2=(D.semaines||[]).find(w=>/2$/.test(w.periode)),v2=w2&&w2.valeurs&&w2.valeurs[alt];
+ if(h&&v2)h+=`<p class="trend">${esc(fill(T.trend,{w:spanOf(w2.debut,w2.fin),q:v2[1]>=10?Math.round(v2[1]/5)*5:cm(v2[1])}))}</p>`;
+ $('sdays').innerHTML=h||`<p class="mute">${T.noData}</p>`;
+ const o=D.observe_village;let n='';
+ if(o&&o.snow_depth!=null){n=`<h2>${T.nowT}</h2><p style="margin:0">`+[fill(T.nowDepth,{d:cm(o.snow_depth)}),o.snow_24h!=null?fill(T.nowFresh,{f:cm(o.snow_24h)}):'',o.temp!=null?`${String(o.temp).replace('-','−').replace('.',dec(LG))} °C`:''].filter(Boolean).map(esc).join('<br>')+`</p><p class="mute" style="font-size:13px;margin:8px 0 0">${esc(fill(T.nowSrc,{time:o.time}))}</p>`}
+ const avis=tr().avis_jma||D.avis_jma;
+ if(avis&&avis.length)n+=`<p class="warm" style="margin:10px 0 0">${T.jma}${avis.map(esc).join(', ')}</p>`;
+ $('now').hidden=!n;$('now').innerHTML=n;
 }
 function render(){
  renderStatic();
@@ -290,13 +364,15 @@ function render(){
  const n=D.niveau||{},x=tr();
  if(n.nom){$('lvl').hidden=false;$('lvl').textContent=(n.powder_day?'POWDER DAY · ':'')+T.level+(x.niveau||n.nom)}
  $('headline').textContent=x.titre||D.titre||'';
- renderTabs();renderFigs();renderGrid();renderBrief();renderDays();
+ renderTabs();renderFigs();renderGrid();renderBrief();renderDays();renderSimple();
+ if(S0()){$('foot').innerHTML=`<p>${esc(T.sfoot)}</p><p><a href="https://nozawaski.com/winter/course/">${T.resort}</a></p>`;return}
  $('foot').innerHTML=`<p>${esc(T.foot)} <a href="methode.html">${T.method}</a>.</p>`+
   (Object.keys(D.runs||{}).length?`<p>${T.runs}${Object.entries(D.runs).filter(([n,r])=>r&&r.init).map(([n,r])=>{const i=new Date(r.init.replace('Z',':00Z'));const d=r.dispo?new Date(r.dispo.replace('Z',':00Z')):null;const f=(x,o)=>x.toLocaleString(T.loc,{timeZone:o,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});return esc(n)+' : '+T.run+' '+esc(f(i,'UTC'))+' UTC'+(d?', '+T.avail+' '+esc(f(d,'Asia/Tokyo'))+' '+T.japan:'')}).join(' ; ')}.</p>`:'')+
   ((D.donnees_manquantes||[]).length?`<p>${T.missing}${D.donnees_manquantes.map(esc).join(' ; ')}</p>`:'')+
   `<p><a href="https://www.snow-forecast.com/resorts/Nozawa-Onsen/6day/top">Snow-forecast</a> · <a href="https://nozawaski.com/winter/course/">${T.resort}</a></p>`;
 }
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||!D)return;alt=b.dataset.a;try{localStorage.setItem('nz-alt',alt)}catch(_){}renderTabs();renderFigs();renderGrid();renderDays()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||!D)return;alt=b.dataset.a;try{localStorage.setItem('nz-alt',alt)}catch(_){}renderTabs();renderFigs();renderGrid();renderDays();renderSimple()});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;mode=b.dataset.m;try{localStorage.setItem('nz-mode',mode)}catch(_){}if(D)render();else renderStatic()});
 $('langs').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;LG=b.dataset.l;T=TX[LG];try{localStorage.setItem('nz-lang',LG)}catch(_){}if(D)render();else{renderStatic();$('upd').textContent=T.loading}});
 renderStatic();$('upd').textContent=T.loading;
 const timer=setTimeout(()=>{if(!D)$('upd').textContent=T.slow},10000);

@@ -94,7 +94,7 @@ footer a,main a{color:var(--snow)}
 <p>Les modèles prévoient des <b>précipitations en millimètres d'eau</b>. Pour les transformer en neige à chaque altitude :</p>
 <ol style="padding-left:22px">
  <li><b>Pluie ou neige ?</b> On regarde la température de l'air à l'altitude visée, heure par heure. On utilise les niveaux d'altitude du modèle plutôt que sa température « au sol », car son relief est trop lissé.</li>
- <li><b>Combien de centimètres par millimètre ?</b> 1 cm par mm vers 0 °C. La neige froide est plus légère, donc on monte progressivement jusqu'à 1,35 cm par mm par grand froid. Ces valeurs sont tirées des épisodes mesurés au village.</li>
+ <li><b>Combien de centimètres par millimètre ?</b> 1,3 cm par mm vers 0 °C. La neige froide est plus légère, donc on ajoute 0,2 cm par degré de gel, jusqu'à 2 cm par mm sous −3,5 °C. Ces valeurs sont tirées de la neige fraîche mesurée au village sur deux hivers.</li>
  <li><b>Correction d'altitude.</b> Le village reçoit moins que ce qu'annonce la case du modèle : on garde 65 % des précipitations en bas (576 m), 100 % au sommet, et une transition régulière entre les deux. Ça fait environ 82 % à mi-pente.</li>
 </ol>
 <p>Le résultat est de la <b>neige fraîche avant tassement</b> : ce qui tombe, pas la hauteur au sol, qui se tasse.</p>
@@ -172,13 +172,14 @@ footer a,main a{color:var(--snow)}
 <p>Méthode : on reprend les prévisions faites la veille (médiane des modèles) et on les compare à la neige mesurée, sur deux hivers.</p>
 <div class="scroll"><table>
 <tr><th></th><th>2024/25</th><th>2025/26</th></tr>
-<tr><td>Cumul de la saison, prévu / mesuré</td><td class="num">625 / 598 cm</td><td class="num">435 / 435 cm</td></tr>
-<tr><td>Erreur moyenne sur une journée</td><td class="num">5,9 cm</td><td class="num">6,8 cm</td></tr>
-<tr><td>Erreur moyenne sur 72 h</td><td class="num">7,4 cm</td><td class="num">7,5 cm</td></tr>
-<tr><td>Épisodes de 10 cm ou plus manqués</td><td class="num">2</td><td class="num">1</td></tr>
-<tr><td>Fausses alertes</td><td class="num">11</td><td class="num">7</td></tr>
+<tr><td>Neige fraîche de la saison, prévue / mesurée</td><td class="num">951 / 942 cm</td><td class="num">666 / 659 cm</td></tr>
+<tr><td>Erreur moyenne, jours de neige</td><td class="num">4,8 cm</td><td class="num">5,8 cm</td></tr>
+<tr><td>Erreur moyenne sur 3 jours</td><td class="num">6,8 cm</td><td class="num">7,4 cm</td></tr>
+<tr><td>Jours de 20 cm ou plus bien vus (15 cm ou plus prévus)</td><td class="num">17 sur 20</td><td class="num">11 sur 12</td></tr>
+<tr><td>Fausses alertes (10 cm ou plus prévus, moins de 5 mesurés)</td><td class="num">1</td><td class="num">5</td></tr>
 </table></div>
-<p class="mute">À lire avec prudence. La correction d'altitude a été réglée sur ces deux mêmes hivers, ce qui flatte le résultat. Les chiffres de la mi-pente et du sommet ne sont pas vérifiés.</p>
+<p class="mute">À lire avec prudence. La conversion a été réglée sur ces deux mêmes hivers, ce qui flatte le résultat. Réglée sur un seul hiver et testée sur l'autre, elle donne quand même 101 % et 96 % de la neige mesurée. En altitude, on n'a que quelques relevés de la station de ski, depuis décembre 2026.</p>
+<p><b>Correction du 31/12/2026.</b> Jusque-là, la conversion était réglée sur la hausse de la hauteur au sol, donc sur de la neige déjà tassée. Elle annonçait environ un tiers de neige fraîche en moins que ce que mesure la station. Les chiffres ont donc nettement monté ce jour-là, sans que la météo ait changé.</p>
 <p>Depuis le 21/12/2026, un <b>tableau de scores</b> se met à jour chaque matin : il compare la prévision de chaque modèle, et de la médiane, à la neige mesurée au village, échéance par échéance. Les poids des modèles et les facteurs d'altitude seront réglés dessus quand il y aura assez d'épisodes. Premier épisode (19–21/12) : la médiane des modèles est tombée juste la veille, au village comme vers 1 400 m ; le JMA MSM était trop bas.</p>
 
 <h2>Limites à connaître</h2>
@@ -244,7 +245,7 @@ footer a,main a{color:var(--snow)}
 <p>The models forecast <b>precipitation in millimetres of water</b>. To turn it into snow at each altitude:</p>
 <ol style="padding-left:22px">
  <li><b>Rain or snow?</b> We look at the air temperature at the target altitude, hour by hour. We use the model's altitude levels rather than its "ground" temperature, because its terrain is too smoothed.</li>
- <li><b>How many centimetres per millimetre?</b> 1 cm per mm around 0 °C. Cold snow is lighter, so the ratio rises gradually to 1.35 cm per mm in very cold weather. These values are taken from snowfalls measured in the village.</li>
+ <li><b>How many centimetres per millimetre?</b> 1.3 cm per mm around 0 °C. Cold snow is lighter, so we add 0.2 cm per degree of frost, up to 2 cm per mm below −3.5 °C. These values are taken from the fresh snow measured in the village over two winters.</li>
  <li><b>Altitude correction.</b> The village gets less than the model's grid cell says: we keep 65% of the precipitation at the bottom (576 m), 100% at the summit, and a steady transition in between. That makes about 82% at mid-mountain.</li>
 </ol>
 <p>The result is <b>fresh snow before settling</b>: what falls, not the depth on the ground, which settles.</p>
@@ -322,13 +323,14 @@ footer a,main a{color:var(--snow)}
 <p>Method: we take the forecasts made the day before (median of the models) and compare them with the snow measured, over two winters.</p>
 <div class="scroll"><table>
 <tr><th></th><th>2024/25</th><th>2025/26</th></tr>
-<tr><td>Season total, forecast / measured</td><td class="num">625 / 598 cm</td><td class="num">435 / 435 cm</td></tr>
-<tr><td>Average error over one day</td><td class="num">5.9 cm</td><td class="num">6.8 cm</td></tr>
-<tr><td>Average error over 72 h</td><td class="num">7.4 cm</td><td class="num">7.5 cm</td></tr>
-<tr><td>Snowfalls of 10 cm or more missed</td><td class="num">2</td><td class="num">1</td></tr>
-<tr><td>False alarms</td><td class="num">11</td><td class="num">7</td></tr>
+<tr><td>Fresh snow over the season, forecast / measured</td><td class="num">951 / 942 cm</td><td class="num">666 / 659 cm</td></tr>
+<tr><td>Average error, snowy days</td><td class="num">4.8 cm</td><td class="num">5.8 cm</td></tr>
+<tr><td>Average error over 3 days</td><td class="num">6.8 cm</td><td class="num">7.4 cm</td></tr>
+<tr><td>Days of 20 cm or more well forecast (15 cm or more forecast)</td><td class="num">17 of 20</td><td class="num">11 of 12</td></tr>
+<tr><td>False alarms (10 cm or more forecast, under 5 measured)</td><td class="num">1</td><td class="num">5</td></tr>
 </table></div>
-<p class="mute">Read with care. The altitude correction was tuned on these same two winters, which flatters the result. The mid-mountain and summit figures are not verified.</p>
+<p class="mute">Read with care. The conversion was tuned on these same two winters, which flatters the result. Tuned on one winter and tested on the other, it still gives 101% and 96% of the snow measured. At altitude there are only a few ski resort readings, since December 2026.</p>
+<p><b>Correction of 31 Dec 2026.</b> Until then, the conversion was tuned on the rise in snow depth, so on snow that had already settled. It forecast about a third less fresh snow than the station measures. The figures therefore jumped that day, although the weather had not changed.</p>
 <p>Since 21 Dec 2026, a <b>scoreboard</b> is updated every morning: it compares each model's forecast, and the median's, with the snow measured in the village, lead time by lead time. Model weights and altitude factors will be tuned on it once there are enough snowfalls. First snowfall (19–21 Dec): the median of the models was right the day before, in the village and around 1,400 m; JMA MSM was too low.</p>
 
 <h2>Limits to keep in mind</h2>
@@ -394,7 +396,7 @@ footer a,main a{color:var(--snow)}
 <p>Los modelos prevén <b>precipitación en milímetros de agua</b>. Para convertirla en nieve a cada altitud:</p>
 <ol style="padding-left:22px">
  <li><b>¿Lluvia o nieve?</b> Se mira la temperatura del aire a la altitud deseada, hora a hora. Se usan los niveles de altitud del modelo y no su temperatura «en el suelo», porque su relieve está demasiado suavizado.</li>
- <li><b>¿Cuántos centímetros por milímetro?</b> 1 cm por mm hacia 0 °C. La nieve fría es más ligera, así que se sube poco a poco hasta 1,35 cm por mm con mucho frío. Estos valores salen de los episodios medidos en el pueblo.</li>
+ <li><b>¿Cuántos centímetros por milímetro?</b> 1,3 cm por mm hacia 0 °C. La nieve fría es más ligera, así que se añaden 0,2 cm por grado bajo cero, hasta 2 cm por mm por debajo de −3,5 °C. Estos valores salen de la nieve nueva medida en el pueblo durante dos inviernos.</li>
  <li><b>Corrección por altitud.</b> El pueblo recibe menos de lo que anuncia la celda del modelo: se conserva el 65 % de la precipitación abajo (576 m), el 100 % en la cumbre, y una transición regular entre ambas. Eso da un 82 % aproximadamente a media montaña.</li>
 </ol>
 <p>El resultado es <b>nieve nueva antes de asentarse</b>: lo que cae, no el espesor en el suelo, que se compacta.</p>
@@ -472,13 +474,14 @@ footer a,main a{color:var(--snow)}
 <p>Método: se toman las previsiones hechas la víspera (mediana de los modelos) y se comparan con la nieve medida, durante dos inviernos.</p>
 <div class="scroll"><table>
 <tr><th></th><th>2024/25</th><th>2025/26</th></tr>
-<tr><td>Acumulado de la temporada, previsto / medido</td><td class="num">625 / 598 cm</td><td class="num">435 / 435 cm</td></tr>
-<tr><td>Error medio en un día</td><td class="num">5,9 cm</td><td class="num">6,8 cm</td></tr>
-<tr><td>Error medio en 72 h</td><td class="num">7,4 cm</td><td class="num">7,5 cm</td></tr>
-<tr><td>Episodios de 10 cm o más no previstos</td><td class="num">2</td><td class="num">1</td></tr>
-<tr><td>Falsas alarmas</td><td class="num">11</td><td class="num">7</td></tr>
+<tr><td>Nieve nueva de la temporada, prevista / medida</td><td class="num">951 / 942 cm</td><td class="num">666 / 659 cm</td></tr>
+<tr><td>Error medio, días de nieve</td><td class="num">4,8 cm</td><td class="num">5,8 cm</td></tr>
+<tr><td>Error medio en 3 días</td><td class="num">6,8 cm</td><td class="num">7,4 cm</td></tr>
+<tr><td>Días de 20 cm o más bien previstos (15 cm o más previstos)</td><td class="num">17 de 20</td><td class="num">11 de 12</td></tr>
+<tr><td>Falsas alarmas (10 cm o más previstos, menos de 5 medidos)</td><td class="num">1</td><td class="num">5</td></tr>
 </table></div>
-<p class="mute">Con prudencia. La corrección por altitud se ajustó con estos mismos dos inviernos, lo que favorece el resultado. Las cifras de media montaña y de la cumbre no están verificadas.</p>
+<p class="mute">Con prudencia. La conversión se ajustó con estos mismos dos inviernos, lo que favorece el resultado. Ajustada con un solo invierno y probada con el otro, da aun así el 101 % y el 96 % de la nieve medida. En altura solo hay algunos datos de la estación de esquí, desde diciembre de 2026.</p>
+<p><b>Corrección del 31/12/2026.</b> Hasta entonces, la conversión estaba ajustada con el aumento del espesor en el suelo, es decir, con nieve ya asentada. Anunciaba alrededor de un tercio menos de nieve nueva que la medida por la estación. Por eso las cifras subieron de golpe ese día, sin que cambiara el tiempo.</p>
 <p>Desde el 21/12/2026, una <b>tabla de resultados</b> se actualiza cada mañana: compara la previsión de cada modelo, y de la mediana, con la nieve medida en el pueblo, plazo por plazo. Los pesos de los modelos y los factores de altitud se ajustarán con ella cuando haya suficientes episodios. Primer episodio (19–21/12): la mediana de los modelos acertó la víspera, en el pueblo y hacia 1400 m; el JMA MSM se quedó corto.</p>
 
 <h2>Límites que conviene conocer</h2>
